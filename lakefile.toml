@@ -1,0 +1,34 @@
+name = "shapeanalysis"
+version = "0.1.0"
+defaultTargets = ["ShapeAnalysis"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "SpectralGeometry"
+srcDir = ".lake/specgeo"
+roots = ["SpectralGeometry", "Papers"]
+globs = ["SpectralGeometry", "Papers.+"]
+
+[[lean_lib]]
+name = "Intval2Lean"
+srcDir = "vendor/intval2lean"
+roots = ["Intval2Lean"]
+globs = ["Intval2Lean.+"]
+
+[[lean_lib]]
+name = "ShapeAnalysis"
+roots = ["ShapeAnalysis", "ShapeAnalysisCore"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ShapeAnalysisAll"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "TriangleSimplicity"
+srcDir = "ShapeAnalysis/Applications/TriangleSimplicity"
+leanOptions = { autoImplicit = false }

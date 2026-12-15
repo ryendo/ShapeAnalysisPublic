@@ -1,0 +1,318 @@
+def TriangleSimplicity.MainStatement : Prop :=
+∀ (T : Triangle), ¬Affine.Simplex.Equilateral T → SimpleSecond T
+def TriangleSimplicity.SimpleSecond : Triangle → Prop :=
+fun T => Module.finrank ℝ ↥(SpectralGeometry.variationalEigenspace (SpecGeo.problem T.domain) (T.eigenvalue 2)) = 1
+TriangleSimplicity.First.gap (T : Triangle) : T.eigenvalue 1 < T.eigenvalue 2
+TriangleSimplicity.First.simple (T : Triangle) :
+  Module.finrank ℝ ↥(SpectralGeometry.variationalEigenspace (SpecGeo.problem T.domain) (T.eigenvalue 1)) = 1
+TriangleSimplicity.simple_iff_upper_gap (T : Triangle) : SimpleSecond T ↔ T.eigenvalue 2 < T.eigenvalue 3
+TriangleSimplicity.Slices.third {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) :
+  Collapse.threshold y 21.3 ≤ T.eigenvalue 3
+TriangleSimplicity.Gluing.lift {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) {a : Ritz.Patch}
+  (ha : a ∈ Ritz.pieces) : Ritz.Lift T x y a
+TriangleSimplicity.Gluing.second {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) :
+  T.eigenvalue 2 ≤ Collapse.threshold y 21.1
+TriangleSimplicity.thin_margin {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) :
+  T.eigenvalue 2 + 0.8 / Collapse.delta y ^ 2 ≤ T.eigenvalue 3
+TriangleSimplicity.simple_thin {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) : SimpleSecond T
+TriangleSimplicity.simple_band {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 0.3247) : SimpleSecond T
+TriangleSimplicity.band_margin {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 0.3247) :
+  T.eigenvalue 2 + 0.4 / Collapse.delta y ^ 2 ≤ T.eigenvalue 3
+TriangleSimplicity.simple_of_thin {T : Triangle} (h : Thin T) : SimpleSecond T
+TriangleSimplicity.simple_of_base (T : Triangle)
+  (h :
+    have a := dist (T.points 0) (T.points 2);
+    have b := dist (T.points 1) (T.points 2);
+    have c := dist (T.points 0) (T.points 1);
+    4 * b ^ 2 * c ^ 2 - (b ^ 2 + c ^ 2 - a ^ 2) ^ 2 ≤ 4 * 0.3247 ^ 2 * c ^ 4) :
+  SimpleSecond T
+TriangleSimplicity.thin_gap {T : Triangle} {x y : ℝ} (p : Chart T x y) (hy : y ≤ 262e-4) :
+  T.eigenvalue 2 < T.eigenvalue 3
+TriangleSimplicity.main_of_inputs (mid : Grid.MiddleInputs) (tip : Tip.QuotientInputs) : MainStatement
+TriangleSimplicity.Doublet.main_short (mid : Doublet.Corners) (localData : Doublet.Frames) : MainStatement
+TriangleSimplicity.Doublet.Frame.gap {T : Triangle} {m η : ℝ} (hm : 0 < m) (hp : 0 < η) (hs : η ≤ 3e-2)
+  (F : Doublet.Frame T m η) : T.eigenvalue 2 + 40 * m * η ≤ T.eigenvalue 3
+TriangleSimplicity.Doublet.Frame.wide_gap {T : Triangle} {m η : ℝ} (hm : 0 < m) (hp : 0 < η) (hs : η ≤ 0.158)
+  (F : Doublet.Frame T m η) : T.eigenvalue 2 + 2 * m * η ≤ T.eigenvalue 3
+TriangleSimplicity.Doublet.geometry {T : Triangle} {x y : ℝ} (p : Chart T x y) (h : 1.478 ≤ y / x) :
+  0 < Doublet.scale x y ∧ 0 < Doublet.strain x y ∧ Doublet.strain x y ≤ 0.158
+TriangleSimplicity.Doublet.reduced_count :
+  (List.filter Doublet.retained Grid.rows).length = 147 ∧
+    (List.map Grid.Row.count (List.filter Doublet.retained Grid.rows)).sum = 5154
+TriangleSimplicity.Certificates.main_of_meshes (meshes : Certificates.Meshes) (localData : Doublet.Frames) :
+  MainStatement
+TriangleSimplicity.Certificates.Example.endpoints :
+  FEM.Reference.frame.triangle.eigenvalue 2 ≤ 40 / 3 ∧ 6 / 109 ≤ FEM.Reference.frame.triangle.eigenvalue 3
+TriangleSimplicity.simple_box {T : Triangle} {x y : ℝ} (p : AtApex T x y) (hx : x ∈ Set.Icc 0.46 0.54)
+  (hy : y ∈ Set.Icc 0.46 0.54) : SimpleSecond T
+TriangleSimplicity.Barrier.coercive {s : ℝ} (hs : 0 ≤ s) (ht : s < 1) :
+  ∃ c d,
+    ∀ (f : ℝ → ℝ),
+      Barrier.Admissible s f →
+        f c = 0 → f d = 0 → 21.3 * Barrier.normSq f ≤ Barrier.kinetic f + 17.7 * Barrier.moment s f
+TriangleSimplicity.Ritz.two_trials {d s : ℝ} (hd : 0 < d) (hu : d ≤ 0.1401) (hs : 0 ≤ s) (ht : s < 1) :
+  ∃ p ∈ Ritz.pieces,
+    ↑p.lo ≤ 64 * s ∧
+      64 * s ≤ ↑p.hi ∧
+        ∀ (u v : ℝ),
+          Ritz.trial p.left u v 1 = 0 ∧
+            Ritz.trial p.right u v 1 = 0 ∧
+              Ritz.trial p.left u v 0 = Ritz.trial p.right u v 0 ∧
+                ((∀ t ∈ Set.Ioo 0 1, Ritz.trial p.left u v t = 0) → u = 0 ∧ v = 0) ∧
+                  Ritz.wing p.left d (1 + s) u v + Ritz.wing p.right d (1 - s) u v ≤ 0
+TriangleSimplicity.Fibre.mixed {h : ℝ} (hh : 0 < h) (p b : ℝ) :
+  ∫ (v : ℝ) in 0..h, Fibre.horizontal p 0 h b v * Fibre.pack h (fun t => Real.sin (2 * Real.pi * t)) v =
+    -(4 / 3) * (p * b / h)
+TriangleSimplicity.Fibre.dilation_norm : ∫ (v : ℝ) in 0..1, Fibre.dilate v ^ 2 = (3 + 4 * Real.pi ^ 2) / 24
+TriangleSimplicity.Ritz.wave_energy (a : Ritz.Pair) (u v : ℝ) {d l : ℝ} (hd : 0 < d) (hu : d ≤ 0.1401) (hl : 0 < l) :
+  ∫ (t : ℝ) in 0..1, Ritz.waveSection (Ritz.trial a u v) d l t = Ritz.wing a d l u v
+TriangleSimplicity.Ritz.physical (a : Ritz.Pair) (u v : ℝ) {y l : ℝ} (hy : 0 < y) (ht : y ≤ 262e-4) (hl : 0 < l) :
+  have P := Ritz.trial a u v;
+  Collapse.delta y ^ 2 * (Ritz.wingEnergy P y l / 4 - Real.pi ^ 2 / (2 * y) ^ 2 * Ritz.wingMass P y l) -
+      21.1 * Ritz.wingMass P y l =
+    Collapse.delta y * y * Ritz.wing a (Collapse.delta y) l u v
+def TriangleSimplicity.Ritz.Lift : Triangle → ℝ → ℝ → Ritz.Patch → Prop :=
+fun T x y p =>
+  ∃ J,
+    ∀ (z : ℝ × ℝ),
+      have P := Ritz.trial p.left z.1 z.2;
+      have Q := Ritz.trial p.right z.1 z.2;
+      have l := 1 + (2 * x - 1);
+      have r := 1 - (2 * x - 1);
+      Collapse.mass (J z) = Ritz.wingMass P y l + Ritz.wingMass Q y r ∧
+        Collapse.energy (J z) = Ritz.wingEnergy P y l + Ritz.wingEnergy Q y r
+TriangleSimplicity.Ritz.trial_input {T : Triangle} {x y : ℝ} (p : Chart T x y) (ht : y ≤ 262e-4)
+  (H : ∀ q ∈ Ritz.pieces, ↑q.lo ≤ 64 * (2 * x - 1) → 64 * (2 * x - 1) ≤ ↑q.hi → Ritz.Lift T x y q) :
+  Collapse.TrialInput T x y
+'TriangleSimplicity.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.First.log_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.First.one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.First.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.First.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_iff_upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.normalize_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_right_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Grid.checked' does not depend on any axioms
+'TriangleSimplicity.Grid.size' does not depend on any axioms
+'TriangleSimplicity.Grid.checkedBins' does not depend on any axioms
+'TriangleSimplicity.Grid.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Tip.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Tip.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.sphere_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.directed_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Barrier.checked' does not depend on any axioms
+'TriangleSimplicity.Barrier.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Ritz.checked' does not depend on any axioms
+'TriangleSimplicity.Ritz.two_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.dilation_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.wave_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Ritz.wave_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Ritz.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Ritz.trial_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Fibre.local_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.smooth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Slices.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Slices.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.thin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.band_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Gluing.Good.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Gluing.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Gluing.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Gluing.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Gluing.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.thin_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_of_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.simple_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.main_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.Frame.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.Frame.wide_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.Frame.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Doublet.reduced_count' depends on axioms: [propext]
+'TriangleSimplicity.Doublet.main_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.Upper.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.Lower.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.Example.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.main_of_meshes' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Equi.total (v : SpectralGeometry.EuclideanL2 Equi.Ω)
+  (hv : ∀ (r : Bool) (m n : ℕ), inner ℝ v (Equi.vec r m n) = 0) : v = 0
+TriangleSimplicity.Equi.solution (r : Bool) (m n : ℕ) :
+  Equi.state r m n ∈ SpectralGeometry.variationalSolutionSpace (SpecGeo.problem Equi.Ω) (Equi.frequency m n)
+TriangleSimplicity.Equi.complement (u : ↥(Collapse.V Equi.E))
+  (hg : inner ℝ ((SpectralGeometry.Sobolev.valueZero Equi.Ω) u) (Equi.vec false 1 1) = 0)
+  (ha : inner ℝ ((SpectralGeometry.Sobolev.valueZero Equi.Ω) u) (Equi.vec false 2 1) = 0)
+  (hb : inner ℝ ((SpectralGeometry.Sobolev.valueZero Equi.Ω) u) (Equi.vec true 2 1) = 0) :
+  64 * Real.pi ^ 2 / 3 * Collapse.mass u ≤ Collapse.energy u
+TriangleSimplicity.Equi.levels :
+  Equi.E.eigenvalue 1 = Doublet.ground ∧
+    Equi.E.eigenvalue 2 = Doublet.level ∧
+      Equi.E.eigenvalue 3 = Doublet.level ∧
+        Equi.E.eigenvalue 4 = 64 * Real.pi ^ 2 / 3 ∧ Module.finrank ℝ ↥(Equi.eig Doublet.level) = 2
+'TriangleSimplicity.Equi.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TriangleSimplicity.Equi.Moments : Prop :=
+(∀ (r t : ℝ), Collapse.mass (Equi.pair r t) = Equi.weight * (r ^ 2 + t ^ 2)) ∧
+  ∀ (a b r t : ℝ), Equi.bend a b (Equi.pair r t) = Equi.weight * Equi.quad a b r t
+TriangleSimplicity.Equi.transplant {T : Triangle} {x y : ℝ} (c : AtApex T x y) (hy : 0 < y) (d : Equi.Direction x y) :
+  ∃ f,
+    (∀ (u : ↥(Collapse.V Equi.E)), Collapse.mass (f u) = Collapse.mass u) ∧
+      ∀ (u : ↥(Collapse.V Equi.E)),
+        Collapse.energy (f u) = Doublet.scale x y * (Collapse.energy u + Doublet.strain x y * Equi.bend d.a d.b u)
+TriangleSimplicity.Equi.frame (m : Equi.Moments) {T : Triangle} {x y : ℝ} (c : AtApex T x y) (hy : 0 < y)
+  (hs : 0 < Doublet.strain x y) : Nonempty (Doublet.Frame T (Doublet.scale x y) (Doublet.strain x y))
+TriangleSimplicity.Equi.near (m : Equi.Moments) {T : Triangle} {x y : ℝ} (c : Chart T x y) (hs : 1.478 ≤ y / x) :
+  SimpleSecond T
+TriangleSimplicity.Equi.main (mid : Doublet.Corners) (m : Equi.Moments) : MainStatement
+'TriangleSimplicity.Equi.transplant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Equi.moments : Equi.Moments
+TriangleSimplicity.Equi.margin {T : Triangle} {x y : ℝ} (c : Chart T x y) (hs : 1.478 ≤ y / x) :
+  0 < 2 * Doublet.scale x y * Doublet.strain x y ∧
+    2 * Doublet.scale x y * Doublet.strain x y ≤ T.eigenvalue 3 - T.eigenvalue 2
+TriangleSimplicity.Equi.simple_near {T : Triangle} {x y : ℝ} (c : Chart T x y) (hs : 1.478 ≤ y / x) : SimpleSecond T
+def TriangleSimplicity.Doublet.Corners : Prop :=
+∀ r ∈ List.filter Doublet.retained Grid.rows, Grid.RowBounds r.lo r.hi r.count r.first r.code
+TriangleSimplicity.Equi.main_of_corners (mid : Doublet.Corners) : MainStatement
+'TriangleSimplicity.Equi.Integral.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.Integral.sq_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.Integral.check_sz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.simple_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Equi.main_of_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Disks.equi {T : Triangle} {x y : ℝ} (p : Chart T x y) (h : Disks.disk (3 / 4) 1.7564 x y) :
+  SimpleSecond T
+TriangleSimplicity.Disks.right {T : Triangle} {x y : ℝ} (p : Chart T x y) (h : Disks.disk (1 / 4) 1.0086 x y) :
+  SimpleSecond T
+TriangleSimplicity.Prune.skip_sound {T : Triangle} {x s : ℝ} (p : Chart T x (x * s)) {a b i j : ℕ}
+  (hi : Grid.coord i ≤ x) (hj : x ≤ Grid.coord j) (ha : Grid.coord a ≤ s) (hb : s ≤ Grid.coord b)
+  (h : Prune.skip a b i j = true) : SimpleSecond T
+TriangleSimplicity.Prune.remaining : (List.map Prune.tally (List.filter Doublet.retained Grid.rows)).sum = 1886
+def TriangleSimplicity.Prune.Strict : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun a b i j =>
+  ∃ L R,
+    AtApex L (Grid.coord i) (Grid.coord i * Grid.coord a) ∧
+      AtApex R (Grid.coord j) (Grid.coord j * Grid.coord b) ∧ L.eigenvalue 2 < R.eigenvalue 3
+def TriangleSimplicity.Prune.Batch : Prune.Check → Prop :=
+fun f => ∀ r ∈ List.filter Doublet.retained Grid.rows, Prune.Series f r.lo r.hi r.count r.first r.code
+TriangleSimplicity.Prune.main (H : Prune.Batch Prune.Strict) : MainStatement
+TriangleSimplicity.Prune.main_of_meshes (H : Prune.Batch Prune.Mesh) : MainStatement
+'TriangleSimplicity.Disks.equi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Prune.skip_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Prune.remaining' depends on axioms: [propext]
+'TriangleSimplicity.Prune.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Prune.main_of_meshes' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Certificates.Mixed.sound {T : Triangle} {l : ℝ} (A : Certificates.Mixed T l) : l ≤ T.eigenvalue 3
+TriangleSimplicity.Certificates.lower_form {n : ℕ} {A C E : Intval2Lean.Reals n n} {d : Fin n → ℝ}
+  (he : A = C + Matrix.diagonal d + E) (h : ∀ (i : Fin n), Certificates.reserve E i ≤ d i) (z : Fin n → ℝ) :
+  z ⬝ᵥ Matrix.mulVec C z ≤ z ⬝ᵥ Matrix.mulVec A z
+TriangleSimplicity.Certificates.RoundedUpper.sound {T : Triangle} {u : ℝ} (A : Certificates.RoundedUpper T u) :
+  T.eigenvalue 2 ≤ u
+TriangleSimplicity.Certificates.Example.one_lower : 18 / 325 ≤ FEM.Reference.frame.triangle.eigenvalue 3
+TriangleSimplicity.Certificates.Example.rounded_upper : FEM.Reference.frame.triangle.eigenvalue 2 ≤ 40 / 3
+TriangleSimplicity.Prune.main_of_mixed (H : Prune.Batch Prune.MixedMesh) : MainStatement
+'TriangleSimplicity.Certificates.Mixed.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.lower_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.RoundedUpper.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.Example.one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Certificates.Example.rounded_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Prune.main_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Edge.column_exists {d : ℕ} (G : FEM.Frame) (a b : Plane) (e : Edge.Link d) :
+  ∃ v,
+    (∀ (j : Fin (4 ^ d)), ∀ᵐ (x : SpectralGeometry.Euc 2) ∂(G.leaf d j).dom.measure, ↑↑v x = Edge.shape G a b e j x) ∧
+      ∀ (w : ↥(SpectralGeometry.Sobolev.zeroGraph G.dom)),
+        inner ℝ v ((SpectralGeometry.Sobolev.gradZero G.dom) w) =
+          inner ℝ ((G.grid d).load (Edge.load G a b e)) ((SpectralGeometry.Sobolev.valueZero G.dom) w)
+TriangleSimplicity.Edge.energy {d n : ℕ} (G : FEM.Frame) (a b : Plane) (E : Fin n → Edge.Link d) (c : ℝ)
+  (z : Fin n → ℝ) :
+  z ⬝ᵥ Matrix.mulVec (Edge.pencil G a b E c) z =
+    c * ‖(G.grid d).load ((Edge.D G a b E) z)‖ ^ 2 - ‖(Edge.V G a b E) z‖ ^ 2
+TriangleSimplicity.Edge.scale {d n : ℕ} (T : FEM.RatTriangle) (c : ℚ) (E : Fin n → Edge.Link d) :
+  Edge.pencil T.frame (FEM.axis 0) (FEM.axis 1) E ↑c =
+    (T.frame.triangle.area / 4 ^ d) • FEM.RatTriangle.realMatrix (Edge.matrixQ T c E)
+TriangleSimplicity.Edge.lower_checked {n d : ℕ} (T : FEM.RatTriangle) (E : Fin n → Edge.Link d) {h c l : ℚ}
+  {F : Verified.LDL n} (ok : Edge.lowerOK T E h c l F = true) : ↑l ≤ T.frame.triangle.eigenvalue 3
+TriangleSimplicity.Edge.second {n d : ℕ} (T : FEM.RatTriangle) (P : FEM.Lattice.Numbering d n) {u : ℚ}
+  (F : Verified.LDL n) (hk : F.count + 2 ≤ n) (ok : Edge.check (Edge.upperQ T P u) F = true) :
+  T.frame.triangle.eigenvalue 2 ≤ ↑u
+TriangleSimplicity.Edge.Pilot.endpoints :
+  ∃ S T,
+    AtApex S (Grid.coord 500000000000) (Grid.coord 500000000000 * Grid.coord 1447416350291) ∧
+      AtApex T (Grid.coord 501710478000) (Grid.coord 501710478000 * Grid.coord 1478742752540) ∧
+        S.eigenvalue 2 ≤ 208 ∧ 100 / 27 ≤ T.eigenvalue 3
+TriangleSimplicity.Edge.main (H : Prune.Batch Edge.VerifiedCell) : MainStatement
+'TriangleSimplicity.Edge.column_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.lower_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.Pilot.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Edge.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure TriangleSimplicity.Moments.Pentagon (s : Moments.Space) : Prop
+number of parameters: 1
+fields:
+  TriangleSimplicity.Moments.Pentagon.sw : Moments.Fits s 0.5 0.345
+  TriangleSimplicity.Moments.Pentagon.base : Moments.Fits s 0.725 0.615
+  TriangleSimplicity.Moments.Pentagon.se : Moments.Fits s 0.95 0.9975
+  TriangleSimplicity.Moments.Pentagon.ne : Moments.Fits s 0.95 1.525
+  TriangleSimplicity.Moments.Pentagon.nw : Moments.Fits s 0.5 0.85
+constructor:
+  TriangleSimplicity.Moments.Pentagon.mk {s : Moments.Space} (sw : Moments.Fits s 0.5 0.345)
+    (base : Moments.Fits s 0.725 0.615) (se : Moments.Fits s 0.95 0.9975) (ne : Moments.Fits s 0.95 1.525)
+    (nw : Moments.Fits s 0.5 0.85) : Moments.Pentagon s
+TriangleSimplicity.Moments.main {s : Moments.Space} (h : Moments.Pentagon s) : MainStatement
+'TriangleSimplicity.Moments.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Moments.lower {x y t : ℝ} (s : Moments.Shape x y) (ht : 0 ≤ t) (hu : Moments.mix x y t ≤ 1)
+  (f : ↥Moments.State) :
+  Moments.mix x y t * Moments.observed 9 x y f + (1 - Moments.mix x y t) * Moments.observed 11 x y f -
+      t * ‖(Moments.proj 10) ((SpectralGeometry.Sobolev.valueZero Equi.Ω) f)‖ ^ 2 ≤
+    Moments.form x (x ^ 2 + y) f - t * Collapse.mass f
+'TriangleSimplicity.Moments.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.Moments.certified_lower {J K N : Moments.Table} {C : Moments.Constraint} {x y t : ℤ}
+  (a : Moments.invCheck 9 J) (b : Moments.invCheck 10 K) (c : Moments.invCheck 11 N)
+  (d : Moments.psd (Moments.lowerZ J K N C x y t)) (ok : Moments.allowed x y t = true) (f : ↥Moments.State)
+  (hf : (Moments.cut C) f = 0) : ↑t / 20 * Collapse.mass f ≤ Moments.form (↑x / 1000) ((↑x / 1000) ^ 2 + ↑y / 1000000) f
+TriangleSimplicity.Moments.upper_ok {x y t : ℤ} {C : Moments.Constraint} {a b c : Moments.Entries}
+  (ea : Moments.entries C.c C.c = a) (eb : Moments.entries C.c C.d = b) (ec : Moments.entries C.d C.d = c)
+  (ok : Moments.bound x y t a b c = true) : Moments.Wins C x y t
+'TriangleSimplicity.Moments.checked9' depends on axioms: [propext, Quot.sound]
+'TriangleSimplicity.Moments.checked10' depends on axioms: [propext, Quot.sound]
+'TriangleSimplicity.Moments.checked11' depends on axioms: [propext, Quot.sound]
+'TriangleSimplicity.Moments.pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.normalized_gap {T : Triangle} {x y : ℝ} (p : Chart T x y) :
+  0 < 1 / 4 - y ^ 2 / 3 ∧ 1 / 4 - y ^ 2 / 3 ≤ Collapse.delta y ^ 2 * (T.eigenvalue 3 - T.eigenvalue 2)
+'TriangleSimplicity.normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.middle_bounds {T : Triangle} {x y : ℝ} (p : Chart T x y) (hl : 0.3247 < y)
+  (hu : y ^ 2 + (x - 0.75) ^ 2 ≤ 0.6625) :
+  T.eigenvalue 2 ≤ 80 + (30.7 + 80 * (x - 0.75) ^ 2) / y ^ 2 ∧
+    80 + (30.75 + 80 * (x - 0.75) ^ 2) / y ^ 2 ≤ T.eigenvalue 3
+'TriangleSimplicity.middle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.Moments.upper_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleSimplicity.strict_gaps (T : Triangle) (h : ¬Affine.Simplex.Equilateral T) :
+  T.eigenvalue 1 < T.eigenvalue 2 ∧ T.eigenvalue 2 < T.eigenvalue 3
+TriangleSimplicity.second_dirichlet_eigenvalue_is_simple (T : Triangle) (h : ¬Affine.Simplex.Equilateral T) :
+  Module.finrank ℝ ↥(SpectralGeometry.variationalEigenspace (SpecGeo.problem T.domain) (T.eigenvalue 2)) = 1
+theorem TriangleSimplicity.main : MainStatement :=
+second_dirichlet_eigenvalue_is_simple
+'TriangleSimplicity.strict_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.second_dirichlet_eigenvalue_is_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleSimplicity.main' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+x=500/1000  y²=95000/1000000  t=867/20  upper=2  lower=66  determinant bits=208,8030
+x=725/1000  y²=89375/1000000  t=759/20  upper=2  lower=66  determinant bits=207,8044
+x=950/1000  y²=95000/1000000  t=831/20  upper=2  lower=66  determinant bits=207,8049
+x=950/1000  y²=622500/1000000  t=1675/20  upper=2  lower=66  determinant bits=208,8328
+x=500/1000  y²=600000/1000000  t=1675/20  upper=2  lower=66  determinant bits=208,8318

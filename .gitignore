@@ -1,0 +1,15 @@
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.log
+.DS_Store
+.env
+.env.*
+/scratch/
+/local/
+/artifacts/
+__pycache__/
+*.pyc
