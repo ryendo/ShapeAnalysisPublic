@@ -1,68 +1,10 @@
 # ShapeAnalysis
 
-ShapeAnalysis is a Lean 4 library for shape optimization, inverse problems and verified spectral geometry. One application proves that **the second Dirichlet eigenvalue is simple on every non-equilateral triangle**. The examples below show how to generate and check upper and lower bounds, from a three-by-three matrix to the Laplacian on an open triangle.
-
-[Triangle simplicity](#the-second-eigenvalue-of-a-triangle) · [Quick start](#quick-start) · [Matrix bounds](#a-three-node-mesh) · [Continuous bounds](#a-direct-bound-for-the-continuous-problem) · [Library map](#library-map)
-
-## The second eigenvalue of a triangle
-
-Let $T$ be the interior of a nondegenerate planar triangle. We seek $u\in H^1_0(T)$, $u\ne 0$, satisfying
-
-```math
--\Delta u=\lambda u\quad\text{in }T,\qquad u=0\quad\text{on }\partial T\,.
-```
-
-We order the eigenvalues from one, counting multiplicities. The [Lean definition](ShapeAnalysis/Spectrum/Triangles.lean) uses the [variational problem](ShapeAnalysis/Spectrum/SpecGeo.lean)
-
-```math
-\lambda_k(T)=\inf_{\substack{V\subset H^1_0(T)\\ \dim V=k}}
-\ \sup_{0\ne v\in V}
-\frac{\int_T |\nabla v|^2}{\int_T |v|^2}\,.
-```
-
-For every non-equilateral $T$, the [simplicity theorem](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Theorem.lean) gives
-
-```math
-\lambda_1(T)<\lambda_2(T)<\lambda_3(T),\qquad
-\dim_{\mathbb R}\ker(-\Delta_T^D-\lambda_2(T)I)=1\,.
-```
-
-The proof gives a quantitative gap. Scale a longest side to length one and let $y$ be the altitude to that side. For the resulting triangle,
-
-```math
-(2y)^{4/3}\bigl(\lambda_3-\lambda_2\bigr)
-\ \ge\ \frac14-\frac{y^2}{3}>0\,.
-```
-
-The equilateral triangle is the exception. Its [second and third levels coincide](ShapeAnalysis/Applications/TriangleSimplicity/docs/EquilateralSpectrum.md). To see how upper and lower bounds separate the two levels elsewhere, place the apex at $(x,y)$ over the base $[0,1]$, with $x\ge 1/2$ and $x^2+y^2\le 1$. Put $\tau=30.75+80(y^2+(x-0.75)^2)$. In the middle region $y\gt0.3247$ and $y^2+(x-0.75)^2\le 0.6625$, the proof shows
-
-```math
-y^2\lambda_2\le \tau-\frac1{20}<\tau\le y^2\lambda_3\,.
-```
-
-A two-dimensional trial space gives the upper bound. Two moment constraints give the lower bound on a subspace of codimension at most two. For a fixed test function, the scaled energy and the threshold are affine in $(x,x^2+y^2)$, so [five vertex tests](ShapeAnalysis/Applications/TriangleSimplicity/docs/Moments.md) suffice for the whole region.
-
-Here is a standalone Lean proof using the [five verified tests](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/MomentCertified.lean). After the [SpecGeo setup](docs/integration.md#continuous-spectrum), run `lake build TriangleSimplicity.MomentCertified`, save the block as `Simplicity.lean` and run `lake env lean -j1 -DautoImplicit=false Simplicity.lean`.
-
-```lean
-import TriangleSimplicity.MomentCertified
-
-open ShapeAnalysis ShapeAnalysis.Triangle SpectralGeometry
-namespace TriangleSimplicity
-
-theorem second_dirichlet_eigenvalue_is_simple (T : Triangle) (h : ¬ T.Equilateral) :
-    Module.finrank ℝ (variationalEigenspace (SpecGeo.problem (domain T)) (eigenvalue T 2)) = 1 :=
-  Moments.main Moments.pentagon T h
-
-#print axioms second_dirichlet_eigenvalue_is_simple
-end TriangleSimplicity
-```
-
-The [application guide](ShapeAnalysis/Applications/TriangleSimplicity) explains the thin and near-equilateral cases, the integer witnesses and the [Lean audit](ShapeAnalysis/Applications/TriangleSimplicity/evidence/Audit.txt).
+ShapeAnalysis is a Lean 4 library for shape optimization, inverse problems and spectral geometry. It uses **[Intval2Lean](https://github.com/ryendo/Intval2Lean) to certify eigenvalue bounds**. Intval2Lean’s [matrix theorems](vendor/intval2lean/Intval2Lean/IndexedSpectrum.lean) turn the signs of pivots in exact factorizations into eigenvalue counts. ShapeAnalysis connects those counts to the spectrum of a domain.
 
 ## Quick start
 
-Use the [pinned Lean 4.33.1 toolchain](lean-toolchain) from the repository root. The default build includes the finite matrix proofs and requires no external spectrum library. To check an existing certificate, run
+With [Lean 4.33.1](lean-toolchain) installed through Elan, check the [first certificate](Tests/Matrix.lean) from the repository root. The default build includes the required [Intval2Lean modules](vendor/intval2lean).
 
 ```sh
 lake exe cache get
@@ -70,16 +12,52 @@ lake build
 lake env lean -j1 -DautoImplicit=false Tests/Matrix.lean
 ```
 
-To generate the same file, install Julia 1.10 and run the following with a fresh output path.
+This proves that the second eigenvalue of a three-by-three finite element problem lies in an interval of width $2^{-20}$. With Julia 1.10, regenerate the proof and compare it with the checked-in file.
 
 ```sh
 scripts/certify-triangle.sh --matrix 2 2 6 0 0 3/2 0 0.25 2 > Matrix.lean
 cmp Tests/Matrix.lean Matrix.lean
 ```
 
-The arguments after `--matrix` give the mesh depth, one-based rank, digits of absolute precision and three coordinate pairs. Integers, fractions and fixed-point decimals represent exact rationals. [Julia](scripts/triangle.jl) looks for witnesses. The [wrapper](scripts/certify-triangle.sh) writes Lean source to standard output only after Lean accepts it.
+## What can ShapeAnalysis do?
 
-## A three-node mesh
+- **[Bound eigenvalues on polygonal domains](#eigenvalue-bounds-on-polygonal-domains).** Combine certified matrix bounds with a finite element error estimate. For triangles, generate Lean proofs directly from rational vertex coordinates.
+- **[Enclose several eigenvalues at once](#what-follows-for-the-laplacian).** Bound the first two Dirichlet eigenvalues of a right triangle to within $10^{-9}$ using two polynomial trial functions.
+- **[Prove that an eigenvalue is simple](#the-second-eigenvalue-of-a-triangle).** Separate the second Dirichlet eigenvalue from both neighbors on every non-equilateral triangle.
+- **[Track changes in the spectrum](docs/affine-variation.md).** Estimate how isolated eigenvalues change when a domain is stretched or sheared.
+- **[Optimize a shape](ShapeAnalysis/Optimization/RightMinimum.lean#L83).** Prove existence of a minimizer for the first Dirichlet eigenvalue in a family of right triangles of fixed area.
+- **[Recover geometric information](ShapeAnalysis/Applications/Rectangles.lean).** Determine the two side lengths of a rectangle from its area and perimeter, up to exchange.
+
+See the [library map](#library-map) for further applications, including [molecular geometry](docs/water-optimization.md). Examples for the continuous Dirichlet spectrum require the [external SpecGeo sources](docs/integration.md#continuous-spectrum).
+
+## Eigenvalue bounds on polygonal domains
+
+Let $\Omega$ be a bounded open [polygonal domain](ShapeAnalysis/Geometry/Polyhedra.lean) in the plane. We seek $u\in H^1_0(\Omega)$, $u\ne0$, satisfying
+
+```math
+-\Delta u=\lambda u\quad\text{in }\Omega,\qquad
+u=0\quad\text{on }\partial\Omega\,.
+```
+
+We number the eigenvalues from one and count multiplicities. The [variational formulation](ShapeAnalysis/Spectrum/SpecGeo.lean) gives
+
+```math
+\lambda_k(\Omega)=\inf_{\substack{V\subset H^1_0(\Omega)\\ \dim V=k}}
+\ \sup_{0\ne v\in V}
+\frac{\int_\Omega |\nabla v|^2}{\int_\Omega |v|^2}\,.
+```
+
+A [conforming finite element space](ShapeAnalysis/Numerics/FEM/Ritz.lean) restricts the minimization to a smaller family of subspaces. For each rank represented in that space, the discrete eigenvalue $\mu_k$ therefore bounds $\lambda_k(\Omega)$ from above.
+
+For a lower bound, supply an estimate $\lVert w\rVert_2\le C\lVert\nabla w\rVert_2$ for every $w$ energy-orthogonal to the finite element space. Given the [matrix inertia bounds](docs/integration.md#conforming-approximation) certifying $0\le\ell\le\mu_k\le U$, the [projection theorem](ShapeAnalysis/Numerics/FEM/Projection.lean#L55) gives
+
+```math
+\frac{\ell}{1+C^2\ell}\le\lambda_k(\Omega)\le U\,.
+```
+
+For a general polygon, the mesh, conformity proof and error estimate are inputs. The [triangle generator](docs/certification.md) automates the examples below.
+
+### A three-node mesh
 
 For the vertices $(0,0)$, $(3/2,0)$ and $(1/4,2)$, two midpoint refinements produce 16 triangles and three interior nodes. The [piecewise linear discretization](docs/p1.md) gives the generalized eigenproblem $Ac=\mu Bc$, $c\ne 0$. After division by the area of the original triangle the matrices are
 
@@ -89,13 +67,15 @@ A=\frac1{72}\begin{pmatrix}190&-30&-6\\-30&190&-59\\-6&-59&190\end{pmatrix},
 B=\frac1{96}\begin{pmatrix}6&1&1\\1&6&1\\1&1&6\end{pmatrix}.
 ```
 
+In the [Quick start](#quick-start) command, the arguments after `--matrix` specify mesh depth 2, rank 2, six digits of absolute precision and the three coordinate pairs. [Julia](scripts/triangle.jl) treats the coordinates as exact rationals. The [wrapper](scripts/certify-triangle.sh) emits the proof only after Lean accepts it.
+
 The [generated theorem](Tests/Matrix.lean) encloses the second ordered root of $\det(A-\mu B)=0$ in an interval of width $2^{-20}$.
 
 ```math
 \frac{26913463}{524288}\le\mu_2\le\frac{53826927}{1048576}\,.
 ```
 
-Write $\ell$ and $u$ for these endpoints. Lean [assembles the matrices](ShapeAnalysis/Numerics/FEM/Rational.lean) and checks three [rational factorizations](ShapeAnalysis/Certificates/LDL.lean). The mass matrix $B$ has three positive pivots. Each of $A-\ell B$ and $uB-A$ has one negative pivot. Hence at most one root lies below $\ell$ and at most one lies above $u$.
+Write $\ell$ and $u$ for these endpoints. Lean [assembles the matrices](ShapeAnalysis/Numerics/FEM/Rational.lean) and checks three [rational factorizations](ShapeAnalysis/Certificates/LDL.lean). The mass matrix $B$ has three positive pivots. Each of $A-\ell B$ and $uB-A$ has one negative pivot. By [Intval2Lean’s inertia theorem](vendor/intval2lean/Intval2Lean/IndexedSpectrum.lean#L106), at most one root lies below $\ell$ and at most one lies above $u$.
 
 ### Generated Lean proof
 
@@ -195,18 +175,62 @@ Lean gives the auxiliary proofs generated by `decide +kernel` names such as `che
 
 ### What follows for the Laplacian?
 
-Conformity gives $\lambda_2\le\mu_2$ by min–max. A lower bound for $\mu_2$ alone gives no lower bound for $\lambda_2$. With the [external SpecGeo sources](docs/integration.md#continuous-spectrum), the same input also yields a continuous enclosure.
+For the open right triangle $T$ with vertices $(2,0)$, $(0,2.01)$ and $(0,0)$, **[Intval2Lean](https://github.com/ryendo/Intval2Lean)** certifies the inertia of the [residual matrices](docs/cluster.md#counting-by-inertia). The resulting strict bounds for the Dirichlet Laplacian have width below $10^{-9}$, including outward rounding.
 
-```sh
-scripts/certify-triangle.sh 2 2 6 0 0 3/2 0 0.25 2 > Triangle.lean
+```math
+\begin{aligned}
+12.275704697104 &< \lambda_1(T) < 12.275704697568,\\{}
+24.551218190858 &< \lambda_2(T) < 24.551218191783.
+\end{aligned}
 ```
 
-| Quantity on the same triangle | Certified interval, rounded outwards | Proof |
-|---|---|---|
-| Matrix eigenvalue $\mu_2$ | $[51.33335685,51.33335782]$ | [Shifted matrix factorizations](Tests/Matrix.lean) |
-| Dirichlet eigenvalue $\lambda_2$ | $[11.5090,51.3334]$ | [Affine lower bound and conforming upper bound](Tests/Generated.lean) |
+Generate both proofs with two degree-16 polynomials after the [SpecGeo setup](docs/integration.md#continuous-spectrum).
 
-The six requested digits control the matrix interval. Refining the mesh reduces the discretization error. The [mesh estimate](Tests/Accuracy.lean) proves $0\le\mu_{20,2}-\lambda_2\le 10^{-6}$ at depth 20 without solving that much larger matrix problem.
+```sh
+scripts/certify-triangle.sh --cluster 16 2 2 0 0 2.01 0 0 > Sharp.lean
+```
+
+## The second eigenvalue of a triangle
+
+Let $T$ be the [interior of a nondegenerate planar triangle](ShapeAnalysis/Spectrum/Triangles.lean). If the triangle is non-equilateral, the [simplicity theorem](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Theorem.lean) gives
+
+```math
+\lambda_1(T)<\lambda_2(T)<\lambda_3(T),\qquad
+\dim_{\mathbb R}\ker(-\Delta_T^D-\lambda_2(T)I)=1\,.
+```
+
+The proof gives a quantitative gap. Scale a longest side to length one and let $y$ be the altitude to that side. For the resulting triangle,
+
+```math
+(2y)^{4/3}\bigl(\lambda_3-\lambda_2\bigr)
+\ \ge\ \frac14-\frac{y^2}{3}>0\,.
+```
+
+The equilateral triangle is the exception. Its [second and third levels coincide](ShapeAnalysis/Applications/TriangleSimplicity/docs/EquilateralSpectrum.md). To see how upper and lower bounds separate the two levels elsewhere, place the apex at $(x,y)$ over the base $[0,1]$, with $x\ge 1/2$ and $x^2+y^2\le 1$. Put $\tau=30.75+80(y^2+(x-0.75)^2)$. In the middle region $y\gt0.3247$ and $y^2+(x-0.75)^2\le 0.6625$, the proof shows
+
+```math
+y^2\lambda_2\le \tau-\frac1{20}<\tau\le y^2\lambda_3\,.
+```
+
+A two-dimensional trial space gives the upper bound. Two moment constraints give the lower bound on a subspace of codimension at most two. For a fixed test function, the scaled energy and the threshold are affine in $(x,x^2+y^2)$, so [five vertex tests](ShapeAnalysis/Applications/TriangleSimplicity/docs/Moments.md) suffice for the whole region.
+
+Here is a standalone Lean proof using the [five verified tests](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/MomentCertified.lean). After the [SpecGeo setup](docs/integration.md#continuous-spectrum), run `lake build TriangleSimplicity.MomentCertified`, save the block as `Simplicity.lean` and run `lake env lean -j1 -DautoImplicit=false Simplicity.lean`.
+
+```lean
+import TriangleSimplicity.MomentCertified
+
+open ShapeAnalysis ShapeAnalysis.Triangle SpectralGeometry
+namespace TriangleSimplicity
+
+theorem second_dirichlet_eigenvalue_is_simple (T : Triangle) (h : ¬ T.Equilateral) :
+    Module.finrank ℝ (variationalEigenspace (SpecGeo.problem (domain T)) (eigenvalue T 2)) = 1 :=
+  Moments.main Moments.pentagon T h
+
+#print axioms second_dirichlet_eigenvalue_is_simple
+end TriangleSimplicity
+```
+
+The [application guide](ShapeAnalysis/Applications/TriangleSimplicity) explains the thin and near-equilateral cases, the integer witnesses and the [Lean audit](ShapeAnalysis/Applications/TriangleSimplicity/evidence/Audit.txt).
 
 ## A direct bound for the continuous problem
 
