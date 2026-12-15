@@ -6,6 +6,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 scripts/certify-triangle.sh --matrix 2 2 6 2 0 0.001 2.01 0 0 > "$tmp/Matrix.lean"
 cmp Tests/Matrix.lean "$tmp/Matrix.lean"
+pentagon=ShapeAnalysis/Applications/Pentagon
+scripts/certify-triangle.sh --matrix 2 2 6 4 0 1 4 0 0 > "$tmp/PentagonMatrix.lean"
+cmp "$pentagon/Matrix.lean" "$tmp/PentagonMatrix.lean"
 # Reject both a corrupt mass factor and a corrupt spectral shift.
 for which in D L; do
   sed "/^def $which : LDL /,/^  pivot := /s/pivot := !\\[[^,]*/pivot := ![0/" \
@@ -32,6 +35,13 @@ scripts/certify-triangle.sh --ratios 16 2 0 0 2.01 0 0 > "$tmp/Ratios.lean"
 cmp Tests/Ratios.lean "$tmp/Ratios.lean"
 scripts/certify-triangle.sh --cluster --radius 0.001 12 3 2 0 0.7 1.875 0 0 > "$tmp/Cluster.lean"
 cmp Tests/Cluster.lean "$tmp/Cluster.lean"
+scripts/certify-triangle.sh --cluster 16 2 2 0 0.001 2.01 0 0 Scalene > "$tmp/Scalene.lean"
+cmp ShapeAnalysis/Applications/ScaleneTriangle/Data.lean "$tmp/Scalene.lean"
+scripts/certify-triangle.sh --cluster 10 3 4 0 1 4 0 0 Parent > "$tmp/Parent.lean"
+cmp "$pentagon/Parent.lean" "$tmp/Parent.lean"
+OPENBLAS_NUM_THREADS=1 julia --startup-file=no -t1 scripts/pentagon.jl > "$tmp/PentagonData.lean"
+cmp "$pentagon/Data.lean" "$tmp/PentagonData.lean"
+lake build ShapeAnalysis.Applications.Pentagon
 scripts/certify-triangle.sh --cluster 6 2 2 0 0 2 0 0 Two > "$tmp/Two.lean"
 grep -q '^namespace ShapeAnalysis.ClusterCertificate.Two$' "$tmp/Two.lean"
 if scripts/certify-triangle.sh --cluster 8 3 0 0 1 0 0 1 > "$tmp/Bad.lean" 2>"$tmp/rank.log"; then

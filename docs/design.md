@@ -43,7 +43,7 @@ The [cover lemmas](../ShapeAnalysis/Certificates/Cover.lean) allow overlapping c
 
 ## Dependencies
 
-`import ShapeAnalysis` exposes the mathlib-only modules listed in the [root file](../ShapeAnalysis.lean). The [default build](integration.md) checks `ShapeAnalysisCore`. The optional SpecGeo build checks `ShapeAnalysisAll`. Moving a file into a subject directory leaves the declaration namespace stable.
+`import ShapeAnalysis` exposes the mathlib-only modules listed in the [root file](../ShapeAnalysis.lean). The [default build](integration.md) checks `ShapeAnalysisCore`. The extended build checks `ShapeAnalysisAll`. Moving a file into a subject directory leaves the declaration namespace stable.
 
 | Layer | Mathematical contract |
 |---|---|

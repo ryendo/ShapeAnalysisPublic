@@ -26,7 +26,7 @@ variable (P : CompactVariationalEigenproblem V W)
 /-- Mass image of the spectral space strictly below b. -/
 def below (b : ℝ) := (P.spectralBand (Iio b)).map P.γ.toLinearMap
 
-private theorem outside {b : ℝ} {v : V} (ho : P.γ v ∈ (below P b)ᗮ) :
+theorem outside {b : ℝ} {v : V} (ho : P.γ v ∈ (below P b)ᗮ) :
     b * ‖P.γ v‖^2 ≤ P.a v v := by
   have h (t) (ht : t < b) : t * ‖P.γ v‖^2 ≤ P.a v v := by
     have hm : P.massBand t ≤ below P b :=
@@ -59,12 +59,10 @@ private theorem nonneg_of_split {a b : ℝ} (hab : a < b) {x u : V} {g : W}
   have h := paired_nonneg hab.le g _ _ hm' hl hr
   rwa [map_sub,add_sub_cancel] at h
 
-/-- Each independent negative direction of the paired residual accounts for
-one level in the open interval. Both endpoint eigenspaces are excluded. -/
-theorem subspace_count {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
-    {a b : ℝ} (hab : a < b) (X : E →ₗ[ℝ] V) (G : E → W)
-    (hx : ∀ c y, P.a (X c) y = inner ℝ (G c) (P.γ y))
-    (hn : ∀ c, c ≠ 0 → inner ℝ (G c - a • P.γ (X c)) (G c - b • P.γ (X c)) < 0) :
+/-- No nonzero trial can have all of its mass outside the open window. -/
+theorem count_of_exclusion {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {a b : ℝ} (hab : a < b) (X : E →ₗ[ℝ] V)
+    (hn : ∀ c, c ≠ 0 → ∀ u ∈ P.spectralBand (Iic a), P.γ (X c - u) ∉ (below P b)ᗮ) :
     P.countLE a + Module.finrank ℝ E ≤ P.countLT b := by
   let U := P.spectralBand (Iic a)
   let B := P.spectralBand (Iio b)
@@ -82,7 +80,7 @@ theorem subspace_count {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimens
       Submodule.orthogonalProjectionOnto_eq_zero_iff.mp h
     have hc : c = 0 := by
       by_contra hc
-      exact (hn c hc).not_ge (nonneg_of_split P hab (hx c) u.property ho)
+      exact hn c hc u.val u.property ho
     subst c
     rw [map_zero,zero_sub,map_neg,neg_mem_iff] at ho
     have hu : P.γ u.val ∈ M := ⟨u.val,P.band_mono (Iic_subset_Iio.mpr hab) u.property,rfl⟩
@@ -95,6 +93,16 @@ theorem subspace_count {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimens
     (Submodule.finrank_map_le P.γ.toLinearMap B)
   rw [Module.finrank_prod] at h
   exact h
+
+/-- Each independent negative direction of the paired residual accounts for
+one level in the open interval. Both endpoint eigenspaces are excluded. -/
+theorem subspace_count {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    {a b : ℝ} (hab : a < b) (X : E →ₗ[ℝ] V) (G : E → W)
+    (hx : ∀ c y, P.a (X c) y = inner ℝ (G c) (P.γ y))
+    (hn : ∀ c, c ≠ 0 → inner ℝ (G c - a • P.γ (X c)) (G c - b • P.γ (X c)) < 0) :
+    P.countLE a + Module.finrank ℝ E ≤ P.countLT b := by
+  exact count_of_exclusion P hab X fun c hc _ hu ho =>
+    (hn c hc).not_ge (nonneg_of_split P hab (hx c) hu ho)
 
 /-- Strict negativity excludes both endpoints, including a multiple level. -/
 theorem open_interval {a b : ℝ} (hab : a < b) {x : V} {g : W}

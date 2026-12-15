@@ -1,5 +1,7 @@
 name = "shapeanalysis"
 version = "0.1.0-beta.1"
+license = "LicenseRef-ShapeAnalysis-1.0"
+licenseFiles = ["LICENSE", "vendor/intval2lean/LICENSE"]
 defaultTargets = ["ShapeAnalysis"]
 
 [[require]]
@@ -9,9 +11,9 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "SpectralGeometry"
-srcDir = ".lake/specgeo"
-roots = ["SpectralGeometry", "Papers"]
-globs = ["SpectralGeometry", "Papers.+"]
+srcDir = "."
+roots = ["SpectralGeometry", "SpecGeo"]
+globs = ["SpectralGeometry", "SpecGeo.+"]
 
 [[lean_lib]]
 name = "Intval2Lean"

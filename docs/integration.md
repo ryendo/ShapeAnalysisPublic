@@ -2,7 +2,9 @@
 
 ## Default build
 
-The [toolchain](../lean-toolchain) selects Lean 4.33.1. The [manifest](../lake-manifest.json) pins [mathlib](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies. The [Intval2Lean sources](../vendor/intval2lean) are included at [revision f3d7869](https://github.com/ryendo/Intval2Lean/tree/f3d7869405bdeffb3d810074660c54d6d193f26f).
+The [semantic guide](semantics.md) pairs the main definitions and hypotheses with their mathematical meanings.
+
+The [toolchain](../lean-toolchain) selects Lean 4.33.1. The [manifest](../lake-manifest.json) pins [mathlib v4.33.1](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies. The [Intval2Lean sources](../vendor/intval2lean) are included at [revision f3d7869](https://github.com/ryendo/Intval2Lean/tree/f3d7869405bdeffb3d810074660c54d6d193f26f).
 
 ```sh
 lake exe cache get
@@ -12,24 +14,25 @@ lake env bash scripts/check-adapters.sh
 
 Use `import ShapeAnalysis` for the [basic definitions](../ShapeAnalysis.lean) or `import ShapeAnalysisCore` for [all default modules](../ShapeAnalysisCore.lean). These include the finite matrix checker, geometric estimates, optimization, and molecular examples. [The CI script](../scripts/ci.sh) also checks the bundled hashes, the README examples and the [API index](api.md). Regenerate the index with `python3 scripts/generate-api.py` after moving or renaming declarations.
 
-With Julia 1.10 on the path, `scripts/check-generators.sh` regenerates the [matrix certificate](../Tests/Matrix.lean), compares it byte for byte and tests rejection of corrupted factorizations.
+With Julia 1.10 on the path, `scripts/check-generators.sh` regenerates the [triangle](../Tests/Matrix.lean) and [pentagon](../ShapeAnalysis/Applications/Pentagon/Matrix.lean) matrix certificates, compares them byte for byte and tests rejection of corrupted factorizations.
 
 ## Continuous spectrum
 
-The proofs for the Dirichlet Laplacian on domains use an extra Lean source bundle, **SpecGeo**. This repository does not distribute or download it. The following commands require an existing copy with `SpectralGeometry.lean` and its two `Papers/*.lean` modules. Keep the source directory outside this checkout. After the default build, set `SPECGEO_DIR` to its absolute path and run the following once.
+[SpecGeo](../SpectralGeometry.lean) and [its four source modules](../SpecGeo) are part of this repository. The [variational theory](../SpecGeo/Variational.lean) and [Sobolev spaces](../SpecGeo/Forms.lean) use mathlib. The [translation estimate](../SpecGeo/Translation.lean) gives the [Dirichlet Poincaré inequality and compact embedding](../SpecGeo/Dirichlet.lean). The build needs only the pinned Lake dependencies and works from a fresh clone.
 
 ```sh
-ln -s "${SPECGEO_DIR:?Set SPECGEO_DIR to the external source directory}" .lake/specgeo
-scripts/check-specgeo.sh
-lake build ShapeAnalysisAll
+lake exe cache get
+lake build ShapeAnalysisAll TriangleSimplicity.Theorem
+lake env lean -j1 -DautoImplicit=false Tests/Semantics.lean
+lake env lean -j1 -DautoImplicit=false Tests/Scalene.lean
 lake env lean -j1 -DautoImplicit=false Tests/Temple.lean
 ```
 
-The [source check](../scripts/check-specgeo.sh) compares the SHA-256 digest of the main file followed by the two modules in bytewise filename order. The link is local to the ignored `.lake` directory. Run `scripts/ci.sh --full` for the extended library build and all top-level Lean tests, or `scripts/check-generators.sh --full` to include the continuous examples in the Julia tests. Use `import ShapeAnalysisAll` for the [extended library](../ShapeAnalysisAll.lean).
+Run `scripts/ci.sh --full` for the extended library and all top-level Lean tests. With Julia 1.10, `scripts/check-generators.sh --full` also regenerates the numerical data and checks rejection of corrupted certificates. The checked-in proofs build without Julia. Use `import ShapeAnalysisAll` for the [extended library](../ShapeAnalysisAll.lean).
 
 [The axiom audit](../vendor/intval2lean/Intval2Lean/Audit.lean) permits only `propext`, `Classical.choice` and `Quot.sound` in the transitive dependencies of the named targets. Inspect theorem hypotheses separately.
 
-The [triangle simplicity application](../ShapeAnalysis/Applications/TriangleSimplicity) has a separate Lake target. After connecting SpecGeo, run `scripts/check-simplicity.sh` to build it and compare its audit with the reference output.
+The [triangle simplicity application](../ShapeAnalysis/Applications/TriangleSimplicity) has a separate Lake target. Run `scripts/check-simplicity.sh` to build it and compare its audit with the reference output.
 
 ## Indexing and comparison
 

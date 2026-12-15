@@ -108,6 +108,13 @@ for every represented rank. A certified interval $0\le l\le\mu_{d,k}\le u$ yield
 0\le\mu_{d,k}-\lambda_k\le\frac{KB^2}{1-KB}.
 ```
 
+For the full mesh, [`Frame.projection_error` and `Frame.projection_bounds`](../ShapeAnalysis/Certificates/TriangleProjection.lean) take $D$ to be the longest edge and use the complete enumeration of interior nodes. Thus the triangle and depth determine $C_d$ without any supplied error estimate. For every represented rank $k$,
+
+```math
+C_d=\frac{\sqrt{A_T}}{2^d},\qquad
+\frac{\mu_{d,k}}{1+C_d^2\mu_{d,k}}\le\lambda_k(T)\le\mu_{d,k}.
+```
+
 For rational vertices, `RatTriangle.rateCost d D₂ 1` computes $K$ using a bound $D_2$ on the **squared** edge lengths. On the reference triangle $A_T=432$. The [regression proofs](../Tests/P1Convergence.lean) give $\Vert R-R_8\Vert\le27/4096$ and, using $\lambda_2\le11$, an absolute error at depth 12 of at most $3267/1048279$ for the second level.
 
 ## Inverse observations

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+title: ShapeAnalysis
+authors:
+  - family-names: Endo
+    given-names: Ryoki
+message: >-
+  The ShapeAnalysis License requires citation when reporting results obtained
+  or verified with ShapeAnalysis or presenting proofs, certificates or figures
+  generated with it. Cite the version or commit you used.
+version: "0.1.0-beta.1"
+date-released: "2026-12-15"
+repository-code: "https://github.com/ryendo/ShapeAnalysisPublic"
+url: "https://github.com/ryendo/ShapeAnalysisPublic"
+license-url: "https://github.com/ryendo/ShapeAnalysisPublic/blob/main/LICENSE"

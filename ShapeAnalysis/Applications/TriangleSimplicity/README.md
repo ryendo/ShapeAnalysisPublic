@@ -29,7 +29,7 @@ The [pentagon argument](TriangleSimplicity/MomentCertified.lean) uses one trial 
 
 ## Verification
 
-The Lean modules and audit come from [triangle-dirichlet-simplicity at eb15c55](https://github.com/ryendo/triangle-dirichlet-simplicity/tree/eb15c55ada0f6dcb0466f948b45824b54cb14da0). This application imports the surrounding ShapeAnalysis library directly. Use its [optional SpecGeo setup](../../../docs/integration.md#continuous-spectrum) first. Run these commands **from the repository root**.
+The Lean modules and audit come from [triangle-dirichlet-simplicity at eb15c55](https://github.com/ryendo/triangle-dirichlet-simplicity/tree/eb15c55ada0f6dcb0466f948b45824b54cb14da0). This application imports the surrounding ShapeAnalysis library directly. The [SpecGeo sources](../../../SpecGeo) are included. Run these commands **from the repository root**.
 
 ```sh
 lake build TriangleSimplicity.Theorem

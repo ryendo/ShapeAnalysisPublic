@@ -1,0 +1,48 @@
+ShapeAnalysis License 1.0
+
+Copyright (c) 2026 Ryoki Endo
+
+Scope and permission
+
+This license covers the original ShapeAnalysis software, Lean formalizations,
+examples, figures and documentation (the Work). It excludes material supplied
+under separate terms, including vendor/intval2lean. Those terms continue to
+apply to that material.
+
+Subject to the conditions below, the copyright holders grant you worldwide,
+nonexclusive, royalty-free permission to use, copy, modify and distribute
+the Work, in source or compiled form, for any purpose.
+
+1. Required citation
+
+If you use the Work or a modified version to obtain or verify a result or
+to generate a proof, certificate or figure, you must cite ShapeAnalysis
+in each publication or public presentation in which you report that result
+or present that material. This includes papers, preprints, theses, reports,
+slides and public software or data releases.
+
+Place the citation in the references or, if the format has no references,
+in a visible credit or accompanying documentation. Include the author,
+project name, year and repository URL below, together with the version
+or commit used. Any citation style is acceptable.
+
+    Ryoki Endo (2026). ShapeAnalysis [software].
+    https://github.com/ryendo/ShapeAnalysisPublic
+
+2. Redistribution
+
+When distributing the Work or a modified version, include this license
+and retain the copyright notice. Identify any modifications. For compiled
+distributions you may supply the notices in accompanying documentation.
+
+These conditions apply to the permissions granted here. They do not limit
+uses independently permitted by law or claim rights over mathematical facts
+or independently developed results.
+
+Disclaimer
+
+The Work is provided as is, without warranties of any kind, including
+merchantability, fitness for a particular purpose and noninfringement.
+To the extent permitted by law, the copyright holders and contributors
+are not liable for any claim, loss or damage arising from the Work or
+its use.

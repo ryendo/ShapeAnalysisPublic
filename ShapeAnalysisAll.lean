@@ -2,10 +2,12 @@ import ShapeAnalysisCore
 import ShapeAnalysis.Analysis.AffineEnergy
 import ShapeAnalysis.Analysis.Capacity
 import ShapeAnalysis.Analysis.Transmission
+import ShapeAnalysis.Applications.Pentagon
 import ShapeAnalysis.Applications.ReferenceTriangle.P1Reference
 import ShapeAnalysis.Applications.ReferenceTriangle.QuarticAccuracy
 import ShapeAnalysis.Applications.RightTriangles.RightBands
 import ShapeAnalysis.Applications.RightTriangles.RightSpectrum
+import ShapeAnalysis.Applications.ScaleneTriangle
 import ShapeAnalysis.Certificates.AffineTriangle
 import ShapeAnalysis.Certificates.Dual
 import ShapeAnalysis.Certificates.FanCertificate
@@ -18,6 +20,7 @@ import ShapeAnalysis.Certificates.ShapeDerivative
 import ShapeAnalysis.Certificates.Subdivision
 import ShapeAnalysis.Certificates.Temple
 import ShapeAnalysis.Certificates.TriangleP1
+import ShapeAnalysis.Certificates.TriangleProjection
 import ShapeAnalysis.Certificates.TriangleRate
 import ShapeAnalysis.Inverse.FirstThree
 import ShapeAnalysis.Inverse.Inclusion
