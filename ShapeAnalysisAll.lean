@@ -2,7 +2,9 @@ import ShapeAnalysisCore
 import ShapeAnalysis.Analysis.AffineEnergy
 import ShapeAnalysis.Analysis.Capacity
 import ShapeAnalysis.Analysis.Transmission
+import ShapeAnalysis.Applications.EquilateralSplitting
 import ShapeAnalysis.Applications.Pentagon
+import ShapeAnalysis.Applications.Pentagon.Variation
 import ShapeAnalysis.Applications.ReferenceTriangle.P1Reference
 import ShapeAnalysis.Applications.ReferenceTriangle.QuarticAccuracy
 import ShapeAnalysis.Applications.RightTriangles.RightBands
@@ -48,7 +50,9 @@ import ShapeAnalysis.Variation.Affine
 import ShapeAnalysis.Variation.Envelope
 import ShapeAnalysis.Variation.LevelBounds
 import ShapeAnalysis.Variation.RateError
+import ShapeAnalysis.Variation.Simple
 import ShapeAnalysis.Variation.SpectralBounds
+import ShapeAnalysis.Variation.Splitting
 import ShapeAnalysis.Variation.StrictTriangle
 import ShapeAnalysis.Variation.Triangle
 import ShapeAnalysis.Variation.Variation

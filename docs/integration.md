@@ -24,6 +24,7 @@ With Julia 1.10 on the path, `scripts/check-generators.sh` regenerates the [tria
 lake exe cache get
 lake build ShapeAnalysisAll TriangleSimplicity.Theorem
 lake env lean -j1 -DautoImplicit=false Tests/Semantics.lean
+lake env lean -j1 -DautoImplicit=false Tests/Variation.lean
 lake env lean -j1 -DautoImplicit=false Tests/Scalene.lean
 lake env lean -j1 -DautoImplicit=false Tests/Temple.lean
 ```
@@ -78,7 +79,7 @@ Suppose $\ell\ge0$ and the negative indices of $A-\ell B$ and $uB-A$ are at most
 \qquad E=U-l+2(1+U)r.
 ```
 
-The pulled-back derivatives, identification at the base point, continuity and sign assumptions remain inputs. Multiple eigenvalue branches require additional analysis.
+The abstract formula above assumes continuity. For $\Omega_t=(I+tA)^{-1}\Omega$, [the affine results](second-variation.md) prove the needed regularity. Import `ShapeAnalysis.Variation.Simple` for the second derivative and its centered error bound, and `ShapeAnalysis.Variation.Splitting` for both one-sided derivatives at any multiplicity. The [worked proofs](../Tests/Variation.lean) include a double level with unequal slopes and a certified second derivative on the pentagon.
 
 ## Transfer to a parameter cell
 

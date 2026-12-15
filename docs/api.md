@@ -237,7 +237,8 @@ See the [semantic guide](semantics.md) for the mathematical definitions. The ind
 - theorem [`action_smul`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L36)
 - theorem [`action_comp`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L42)
 - abbrev [`linear`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L75)
-- theorem [`transport`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L79)
+- theorem [`transport_scaled`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L78)
+- theorem [`transport`](../ShapeAnalysis/Analysis/AffineEnergy.lean#L133)
 
 ### [`ShapeAnalysis.Analysis.AffineHessian`](../ShapeAnalysis/Analysis/AffineHessian.lean)
 
@@ -2496,6 +2497,13 @@ See the [semantic guide](semantics.md) for the mathematical definitions. The ind
 
 ## Variation
 
+### [`ShapeAnalysis.Variation.Accuracy`](../ShapeAnalysis/Variation/Accuracy.lean)
+
+- def [`cubicConstant`](../ShapeAnalysis/Variation/Accuracy.lean#L24)
+- theorem [`cubic`](../ShapeAnalysis/Variation/Accuracy.lean#L33)
+- theorem [`centered`](../ShapeAnalysis/Variation/Accuracy.lean#L61)
+- theorem [`second_interval`](../ShapeAnalysis/Variation/Accuracy.lean#L76)
+
 ### [`ShapeAnalysis.Variation.Affine`](../ShapeAnalysis/Variation/Affine.lean)
 
 - def [`affineRate`](../ShapeAnalysis/Variation/Affine.lean#L63)
@@ -2506,6 +2514,59 @@ See the [semantic guide](semantics.md) for the mathematical definitions. The ind
 - theorem [`IsolatedLevel.affine_expansion`](../ShapeAnalysis/Variation/Affine.lean#L103)
 - theorem [`IsolatedLevel.relative`](../ShapeAnalysis/Variation/Affine.lean#L137)
 - theorem [`IsolatedLevel.affine_hasFDerivAt`](../ShapeAnalysis/Variation/Affine.lean#L160)
+
+### [`ShapeAnalysis.Variation.Block`](../ShapeAnalysis/Variation/Block.lean)
+
+- structure [`BlockGap`](../ShapeAnalysis/Variation/Block.lean#L13)
+- theorem [`blockGap_exists`](../ShapeAnalysis/Variation/Block.lean#L21)
+- abbrev [`modes`](../ShapeAnalysis/Variation/Block.lean#L48)
+- theorem [`mode_energy`](../ShapeAnalysis/Variation/Block.lean#L51)
+- theorem [`mass_pos`](../ShapeAnalysis/Variation/Block.lean#L56)
+- theorem [`count`](../ShapeAnalysis/Variation/Block.lean#L64)
+- theorem [`window_eq`](../ShapeAnalysis/Variation/Block.lean#L69)
+- theorem [`orth`](../ShapeAnalysis/Variation/Block.lean#L75)
+- theorem [`high_mode`](../ShapeAnalysis/Variation/Block.lean#L81)
+- def [`truncateBand`](../ShapeAnalysis/Variation/Block.lean#L99)
+- theorem [`truncateBand_spec`](../ShapeAnalysis/Variation/Block.lean#L112)
+
+### [`ShapeAnalysis.Variation.Branch`](../ShapeAnalysis/Variation/Branch.lean)
+
+- theorem [`stable_near`](../ShapeAnalysis/Variation/Branch.lean#L12)
+- theorem [`solution_continuous`](../ShapeAnalysis/Variation/Branch.lean#L18)
+- theorem [`solution_derivative`](../ShapeAnalysis/Variation/Branch.lean#L32)
+
+### [`ShapeAnalysis.Variation.Compression`](../ShapeAnalysis/Variation/Compression.lean)
+
+- structure [`TestPlane`](../ShapeAnalysis/Variation/Compression.lean#L15)
+- theorem [`TestPlane.vector`](../ShapeAnalysis/Variation/Compression.lean#L24)
+- def [`quotientAt`](../ShapeAnalysis/Variation/Compression.lean#L35)
+- theorem [`EnergyChange.diagonal`](../ShapeAnalysis/Variation/Compression.lean#L38)
+- theorem [`EnergyChange.mode`](../ShapeAnalysis/Variation/Compression.lean#L42)
+- theorem [`BlockGap.compression_upper`](../ShapeAnalysis/Variation/Compression.lean#L90)
+- theorem [`EnergyChange.level_upper`](../ShapeAnalysis/Variation/Compression.lean#L139)
+- theorem [`BlockGap.compression_lower`](../ShapeAnalysis/Variation/Compression.lean#L195)
+
+### [`ShapeAnalysis.Variation.Curvature`](../ShapeAnalysis/Variation/Curvature.lean)
+
+- def [`Corrector`](../ShapeAnalysis/Variation/Curvature.lean#L24)
+- def [`curvature`](../ShapeAnalysis/Variation/Curvature.lean#L28)
+- theorem [`regularized_zero`](../ShapeAnalysis/Variation/Curvature.lean#L31)
+- theorem [`second_branch`](../ShapeAnalysis/Variation/Curvature.lean#L38)
+- theorem [`second`](../ShapeAnalysis/Variation/Curvature.lean#L62)
+
+### [`ShapeAnalysis.Variation.Defect`](../ShapeAnalysis/Variation/Defect.lean)
+
+- def [`speed`](../ShapeAnalysis/Variation/Defect.lean#L23)
+- def [`defect`](../ShapeAnalysis/Variation/Defect.lean#L25)
+- theorem [`defect_apply`](../ShapeAnalysis/Variation/Defect.lean#L28)
+- theorem [`mass_le`](../ShapeAnalysis/Variation/Defect.lean#L35)
+- theorem [`gradient_le`](../ShapeAnalysis/Variation/Defect.lean#L40)
+- theorem [`mass_bound`](../ShapeAnalysis/Variation/Defect.lean#L45)
+- theorem [`quadratic_bound`](../ShapeAnalysis/Variation/Defect.lean#L50)
+- theorem [`linear_bound`](../ShapeAnalysis/Variation/Defect.lean#L58)
+- theorem [`increment`](../ShapeAnalysis/Variation/Defect.lean#L72)
+- theorem [`defect_bound`](../ShapeAnalysis/Variation/Defect.lean#L85)
+- theorem [`corrector_bound`](../ShapeAnalysis/Variation/Defect.lean#L102)
 
 ### [`ShapeAnalysis.Variation.Eigenbranch`](../ShapeAnalysis/Variation/Eigenbranch.lean)
 
@@ -2531,12 +2592,80 @@ See the [semantic guide](semantics.md) for the mathematical definitions. The ind
 - theorem [`ChartGap.rate`](../ShapeAnalysis/Variation/LevelBounds.lean#L59)
 - theorem [`ChartGap.control`](../ShapeAnalysis/Variation/LevelBounds.lean#L122)
 
+### [`ShapeAnalysis.Variation.Motion`](../ShapeAnalysis/Variation/Motion.lean)
+
+- def [`domain`](../ShapeAnalysis/Variation/Motion.lean#L40)
+- theorem [`mem_domain`](../ShapeAnalysis/Variation/Motion.lean#L43)
+- def [`eigen`](../ShapeAnalysis/Variation/Motion.lean#L48)
+- theorem [`eigen_zero`](../ShapeAnalysis/Variation/Motion.lean#L50)
+- def [`transform`](../ShapeAnalysis/Variation/Motion.lean#L59)
+- theorem [`scaled`](../ShapeAnalysis/Variation/Motion.lean#L62)
+- theorem [`transfer`](../ShapeAnalysis/Variation/Motion.lean#L78)
+- theorem [`action_le`](../ShapeAnalysis/Variation/Motion.lean#L87)
+- theorem [`change`](../ShapeAnalysis/Variation/Motion.lean#L90)
+- theorem [`continuous`](../ShapeAnalysis/Variation/Motion.lean#L140)
+- theorem [`small`](../ShapeAnalysis/Variation/Motion.lean#L158)
+
+### [`ShapeAnalysis.Variation.PathForms`](../ShapeAnalysis/Variation/PathForms.lean)
+
+- def [`perturbedGradient`](../ShapeAnalysis/Variation/PathForms.lean#L22)
+- def [`quadratic`](../ShapeAnalysis/Variation/PathForms.lean#L25)
+- def [`mixed`](../ShapeAnalysis/Variation/PathForms.lean#L28)
+- def [`linearTerm`](../ShapeAnalysis/Variation/PathForms.lean#L32)
+- theorem [`linearTerm_symm`](../ShapeAnalysis/Variation/PathForms.lean#L34)
+- theorem [`linearTerm_apply`](../ShapeAnalysis/Variation/PathForms.lean#L37)
+- theorem [`quadratic_apply`](../ShapeAnalysis/Variation/PathForms.lean#L41)
+- abbrev [`movingForm`](../ShapeAnalysis/Variation/PathForms.lean#L44)
+- theorem [`moving_apply`](../ShapeAnalysis/Variation/PathForms.lean#L46)
+- theorem [`moving_symm`](../ShapeAnalysis/Variation/PathForms.lean#L55)
+- theorem [`realized`](../ShapeAnalysis/Variation/PathForms.lean#L68)
+
+### [`ShapeAnalysis.Variation.Pencil`](../ShapeAnalysis/Variation/Pencil.lean)
+
+- def [`energy`](../ShapeAnalysis/Variation/Pencil.lean#L21)
+- def [`velocity`](../ShapeAnalysis/Variation/Pencil.lean#L22)
+- theorem [`energy_derivative`](../ShapeAnalysis/Variation/Pencil.lean#L24)
+- theorem [`velocity_derivative`](../ShapeAnalysis/Variation/Pencil.lean#L29)
+- theorem [`reg_cont`](../ShapeAnalysis/Variation/Pencil.lean#L33)
+- theorem [`reg_deriv`](../ShapeAnalysis/Variation/Pencil.lean#L37)
+- theorem [`scale_deriv`](../ShapeAnalysis/Variation/Pencil.lean#L41)
+- theorem [`near_zero`](../ShapeAnalysis/Variation/Pencil.lean#L46)
+- def [`regularized`](../ShapeAnalysis/Variation/Pencil.lean#L52)
+- def [`load`](../ShapeAnalysis/Variation/Pencil.lean#L55)
+- theorem [`normalized_solution`](../ShapeAnalysis/Variation/Pencil.lean#L57)
+- theorem [`branch`](../ShapeAnalysis/Variation/Pencil.lean#L102)
+- theorem [`second`](../ShapeAnalysis/Variation/Pencil.lean#L144)
+
 ### [`ShapeAnalysis.Variation.RateError`](../ShapeAnalysis/Variation/RateError.lean)
 
 - theorem [`orientedMode`](../ShapeAnalysis/Variation/RateError.lean#L10)
 - theorem [`UnitMode.gradient_error`](../ShapeAnalysis/Variation/RateError.lean#L40)
 - theorem [`affineRate_difference`](../ShapeAnalysis/Variation/RateError.lean#L53)
 - theorem [`rate_error`](../ShapeAnalysis/Variation/RateError.lean#L82)
+
+### [`ShapeAnalysis.Variation.Reduced`](../ShapeAnalysis/Variation/Reduced.lean)
+
+- def [`massForm`](../ShapeAnalysis/Variation/Reduced.lean#L22)
+- def [`energyForm`](../ShapeAnalysis/Variation/Reduced.lean#L24)
+- theorem [`mass_symm`](../ShapeAnalysis/Variation/Reduced.lean#L27)
+- theorem [`energy_symm`](../ShapeAnalysis/Variation/Reduced.lean#L29)
+- theorem [`mass_sq`](../ShapeAnalysis/Variation/Reduced.lean#L31)
+- theorem [`energy_sq`](../ShapeAnalysis/Variation/Reduced.lean#L33)
+- def [`penalty`](../ShapeAnalysis/Variation/Reduced.lean#L36)
+- def [`reduced`](../ShapeAnalysis/Variation/Reduced.lean#L39)
+- def [`stability`](../ShapeAnalysis/Variation/Reduced.lean#L42)
+- theorem [`stability_pos`](../ShapeAnalysis/Variation/Reduced.lean#L44)
+- theorem [`reduced_apply`](../ShapeAnalysis/Variation/Reduced.lean#L47)
+- theorem [`reduced_symm`](../ShapeAnalysis/Variation/Reduced.lean#L51)
+- theorem [`reduced_bound`](../ShapeAnalysis/Variation/Reduced.lean#L100)
+
+### [`ShapeAnalysis.Variation.Response`](../ShapeAnalysis/Variation/Response.lean)
+
+- def [`WeakMode`](../ShapeAnalysis/Variation/Response.lean#L23)
+- theorem [`reduced_identity`](../ShapeAnalysis/Variation/Response.lean#L27)
+- theorem [`response`](../ShapeAnalysis/Variation/Response.lean#L41)
+- theorem [`nearby`](../ShapeAnalysis/Variation/Response.lean#L64)
+- theorem [`remainder_identity`](../ShapeAnalysis/Variation/Response.lean#L88)
 
 ### [`ShapeAnalysis.Variation.Secant`](../ShapeAnalysis/Variation/Secant.lean)
 
@@ -2554,11 +2683,31 @@ See the [semantic guide](semantics.md) for the mathematical definitions. The ind
 - theorem [`constrained_second`](../ShapeAnalysis/Variation/Second.lean#L67)
 - theorem [`secant_enclosure`](../ShapeAnalysis/Variation/Second.lean#L78)
 
+### [`ShapeAnalysis.Variation.Simple`](../ShapeAnalysis/Variation/Simple.lean)
+
+- theorem [`simple_isolated`](../ShapeAnalysis/Variation/Simple.lean#L12)
+- theorem [`simple_second`](../ShapeAnalysis/Variation/Simple.lean#L41)
+
 ### [`ShapeAnalysis.Variation.SpectralBounds`](../ShapeAnalysis/Variation/SpectralBounds.lean)
 
 - structure [`RelativeGap`](../ShapeAnalysis/Variation/SpectralBounds.lean#L9)
 - def [`EnergyChange`](../ShapeAnalysis/Variation/SpectralBounds.lean#L19)
+- theorem [`EnergyChange.deviation`](../ShapeAnalysis/Variation/SpectralBounds.lean#L37)
 - theorem [`IsolatedLevel.energy_bound`](../ShapeAnalysis/Variation/SpectralBounds.lean#L101)
+
+### [`ShapeAnalysis.Variation.Splitting`](../ShapeAnalysis/Variation/Splitting.lean)
+
+- def [`rate`](../ShapeAnalysis/Variation/Splitting.lean#L17)
+- def [`thresholds`](../ShapeAnalysis/Variation/Splitting.lean#L20)
+- def [`splitRate`](../ShapeAnalysis/Variation/Splitting.lean#L25)
+- def [`splitConstant`](../ShapeAnalysis/Variation/Splitting.lean#L27)
+- theorem [`splitting_error`](../ShapeAnalysis/Variation/Splitting.lean#L50)
+- theorem [`splitting`](../ShapeAnalysis/Variation/Splitting.lean#L88)
+- theorem [`split_interval`](../ShapeAnalysis/Variation/Splitting.lean#L106)
+- theorem [`BlockGap.of_counts`](../ShapeAnalysis/Variation/Splitting.lean#L117)
+- theorem [`reverse`](../ShapeAnalysis/Variation/Splitting.lean#L140)
+- theorem [`splitting_left`](../ShapeAnalysis/Variation/Splitting.lean#L156)
+- theorem [`differentiable_iff`](../ShapeAnalysis/Variation/Splitting.lean#L168)
 
 ### [`ShapeAnalysis.Variation.StrictTriangle`](../ShapeAnalysis/Variation/StrictTriangle.lean)
 

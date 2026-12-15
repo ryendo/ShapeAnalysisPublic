@@ -59,4 +59,4 @@ See the worked proofs for [centroid elements](centroid-fem.md), [quartic functio
 
 The [coverage report](status.md) distinguishes checked theorems, required inputs and open problems for each topic.
 
-The shared variation API proves [affine first derivatives of isolated levels](affine-variation.md) and second derivatives under hypotheses on the branch. A general second-variation theory and global uniqueness for triangles from three eigenvalues are open here.
+The variation API proves [affine first derivatives](affine-variation.md) and [second derivatives and ordered splitting](second-variation.md). For inverse affine motion the library constructs a differentiable branch at a simple level. At a multiple level the min–max proof uses the entire eigenspace. Extending the second-order estimates to general nonlinear domain deformations and recovering arbitrary triangles from three eigenvalues remain open.

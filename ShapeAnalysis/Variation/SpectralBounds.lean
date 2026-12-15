@@ -34,7 +34,7 @@ private theorem cross_bound {s p q r c : ℝ} (hκ : 0 < κ) (he : 2*ε ≤ κ)
   linarith only [ht,hy,mul_le_mul_of_nonneg_right he (sq_nonneg r),
     mul_le_mul_of_nonneg_right he hq, mul_nonneg hκ.le hq]
 
-private theorem deviation (h : EnergyChange F ε) (hκ : 0 < κ) (he : 2*ε ≤ κ)
+theorem EnergyChange.deviation (h : EnergyChange F ε) (hκ : 0 < κ) (he : 2*ε ≤ κ)
     {g w : H} (ho : inner ℝ g w = 0) (c m : ℝ) :
     |‖F (c • g + w)‖^2 - ‖F g‖^2 * (c^2+m^2) - (‖w‖^2 - ‖g‖^2*m^2)| ≤
       κ * (‖w‖^2 + ‖g‖^2*m^2) + (2*‖g‖^2*ε^2/κ)*(c^2+m^2) := by
@@ -72,7 +72,7 @@ private theorem mode_deviation (hu : UnitMode Ω k u)
     rw [map_add,map_smul,norm_add_sq_real,norm_smul,hu.unit,mul_one,Real.norm_eq_abs,
       sq_abs,real_inner_smul_left,ho,mul_zero,mul_zero,add_zero]
   rw [hm,map_add,map_smul,← hu.energy]
-  exact deviation h hκ he hg _ _
+  exact h.deviation hκ he hg _ _
 
 variable (iso : IsolatedLevel Ω k a b) (hu : UnitMode Ω k u)
   (gap : RelativeGap (level Ω k) a b κ) (h : EnergyChange K ε) (he : 2*ε ≤ κ)

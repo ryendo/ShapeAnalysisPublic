@@ -1,6 +1,6 @@
 # A mathematical guide to the Lean statements
 
-This guide traces the six [worked problems](../README.md#what-can-shapeanalysis-do) back to their definitions. The Lean excerpts give the declarations or their initial lines, with proof bodies omitted. Follow each source link for the surrounding variables, type classes and proofs. The [API index](api.md) covers the wider library.
+This guide traces the [worked problems](../README.md#library-map) back to their definitions. The Lean excerpts give the declarations or their initial lines, with proof bodies omitted. Follow each source link for the surrounding variables, type classes and proofs. The [API index](api.md) covers the wider library.
 
 **Environment.** The project depends on [Lean 4.33.1](../lean-toolchain) and [mathlib v4.33.1](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The [Lake configuration](../lakefile.toml) and [manifest](../lake-manifest.json) fix the revision. [SpecGeo](../SpecGeo) and the required [Intval2Lean modules](../vendor/intval2lean) are in this repository. Julia searches for certificates. Checking the committed proofs only requires the Lean build.
 
@@ -9,6 +9,8 @@ This guide traces the six [worked problems](../README.md#what-can-shapeanalysis-
 | What does the finite matrix bound? | [`ritz_second`](../ShapeAnalysis/Applications/Pentagon/Projection.lean#L17) | [Projection](polygon.md) |
 | What bounds the true levels? | [`laplacian_bounds`](../ShapeAnalysis/Applications/Pentagon.lean) | [Inertia and spectral counts](enclosures.md) |
 | How is simplicity expressed? | [`simple_iff`](../ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Spectrum.lean#L18) | [Triangle gaps](simplicity.md) |
+| What happens at a crossing? | [`splitting` and `splitting_left`](../ShapeAnalysis/Variation/Splitting.lean) | [Ordered splitting](second-variation.md#2-ordered-splitting) |
+| What controls the second derivative? | [`simple_second`](../ShapeAnalysis/Variation/Simple.lean) | [Second differences and rounding](second-variation.md#4-certified-second-differences) |
 | When can a level be differentiated? | [`affine_expansion`](../ShapeAnalysis/Variation/Affine.lean#L97-L108) | [Affine variation](affine-variation.md) |
 | Which shapes compete for the minimum? | [`fixed_iff`](../ShapeAnalysis/Optimization/FixedArea.lean) | [Right triangles](right-minimum.md) |
 | Which shapes count as identical? | [`unordered`](../ShapeAnalysis/Applications/Rectangles.lean) | [Rectangles](rectangles.md) |
@@ -314,6 +316,7 @@ From the repository root, run
 lake exe cache get
 lake build ShapeAnalysisAll TriangleSimplicity
 lake env lean -j1 -DautoImplicit=false Tests/Semantics.lean
+lake env lean -j1 -DautoImplicit=false Tests/Variation.lean
 ```
 
 [`Tests/Semantics.lean`](../Tests/Semantics.lean) prints the declarations with their arguments and checks axiom dependencies. Use `#print` to unfold a definition and `#check` to inspect all hypotheses of a theorem, including variables introduced at namespace scope. A successful axiom check tests which axioms the proof uses. Checking the intended mathematical interpretation still requires comparing the definitions and quantifiers above.

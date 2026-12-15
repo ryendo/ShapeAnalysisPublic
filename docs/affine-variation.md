@@ -2,6 +2,8 @@
 
 **Abstract.** For a simple eigenvalue on a bounded open set, the first variation under an affine deformation is an integral of the unperturbed gradient. A relative spectral gap controls the quadratic remainder explicitly. The estimate also quantifies the error made by replacing the eigenfunction with a certified trial function.
 
+For [second derivatives and splitting at multiple levels](second-variation.md), we use the inverse path $(I+tA)^{-1}\Omega$. Its velocity at zero has the opposite sign from that of the forward path $(I+tA)\Omega$ used here.
+
 ## 1. Spectral separation
 
 Let $\lambda=\lambda_k(\Omega)$ on a bounded nonempty open set $\Omega\subset\mathbb R^d$. Choose a [real unit mode](../ShapeAnalysis/Spectrum/Isolation.lean#L19) $u$ with $\Vert u\Vert_2=1$. An [isolating window](../ShapeAnalysis/Spectrum/Isolation.lean#L12) satisfies $a\lt \lambda\lt b$, $N_{\le}(a)=k-1$ and $N_{\le}(b)=k$. These are [counts with multiplicity](semantics.md). Choose $0\lt \kappa\le1$ such that

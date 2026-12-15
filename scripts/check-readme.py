@@ -8,7 +8,7 @@ app = root / "ShapeAnalysis/Applications"
 pentagon = app / "Pentagon"
 readme = (root / "README.md").read_text()
 pages = ["semantics", "polygon", "enclosures", "simplicity", "affine-variation",
-         "right-minimum", "rectangles", "scalene"]
+         "right-minimum", "rectangles", "scalene", "second-variation"]
 docs = {s: (root / f"docs/{s}.md").read_text() for s in pages}
 
 
@@ -59,8 +59,20 @@ check_bounds(app / "Pentagon.lean", pentagon / "Data.lean", r"\Omega", docs["enc
 check_bounds(app / "ScaleneTriangle.lean", app / "ScaleneTriangle/Data.lean", "T", docs["scalene"])
 
 
-# The remaining README examples quote exact or outward-rounded numbers
-# from the generated statements in Tests/.
+# Keep the numerical results in the README tied to the two closed theorems.
+doublet = (app / "EquilateralSplitting.lean").read_text().split("theorem doublet :")[1].split(":= by")[0]
+dilation = (pentagon / "Variation.lean").read_text().split("theorem dilation_curvature :")[1].split(":= by")[0]
+slopes = re.findall(r"eigen Ω stretch [23]\) \(?(-?[\d.]+)\)? \(Ioi 0\)", doublet)
+if len(slopes) != 2 or f"exactly ${slopes[0]}$ and ${slopes[1]}$" not in readme:
+    raise SystemExit("README differs from the equilateral splitting theorem")
+lo, hi = dilation.split("∈ Ioo ")[1].split()
+if rf"{lo}\lt\lambda_1''(0)\lt{hi}" not in readme:
+    raise SystemExit("README differs from the pentagon second derivative")
+
+# The certification guide quotes exact or outward-rounded endpoints from Tests/.
+certification = (root / "docs/certification.md").read_text()
+
+
 def intervals(name):
     source = (root / "Tests" / f"{name}.lean").read_text()
     endpoints = re.findall(r"Set\.I(?:cc|oo) \(\((\d+/\d+) : ℚ\) : ℝ\) \(\((\d+/\d+) : ℚ\) : ℝ\)", source)
@@ -69,12 +81,12 @@ def intervals(name):
 
 (lo, hi), = intervals("Temple")
 if (lo, hi) != (Fraction("12.126319833307"), Fraction("12.132399570677")) or \
-        r"12.126319833307<\lambda_1(T)<12.132399570677" not in readme:
-    raise SystemExit("README differs from the degree-eight enclosure")
+        r"12.126319833307\lt\lambda_1\lt12.132399570677" not in certification:
+    raise SystemExit("Certification guide differs from the degree-eight enclosure")
 (lo, hi), = intervals("Affine")
 if not Fraction("60.2662") <= lo < hi <= Fraction("68.2893") or \
-        r"60.2662\le\lambda_7\le68.2893" not in readme:
-    raise SystemExit("README differs from the affine comparison")
+        r"60.2662\leq\lambda_7\leq68.2893" not in certification:
+    raise SystemExit("Certification guide differs from the affine comparison")
 ratios = intervals("Ratios")
 if len(ratios) != 3 or not all(0 < hi - lo < Fraction(1, 10**6) for lo, hi in ratios):
     raise SystemExit("Expected three sub-micro enclosures in Tests/Ratios.lean")

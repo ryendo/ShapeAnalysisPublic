@@ -74,12 +74,11 @@ variable (e : Euc d ≃ᴬ[ℝ] Euc d)
 
 abbrev linear := e.toContinuousAffineMap.contLinear
 
-/-- The affine map goes from the moving domain D back to Ω. The
-Jacobian cancels, leaving just its transpose acting on gradients. -/
-theorem transport (hs : e ⁻¹' (Ω.carrier : Set (Euc d)) = D.carrier) :
+/-- Simultaneous transfer of mass and energy, with their common Jacobian. -/
+theorem transport_scaled (hs : e ⁻¹' (Ω.carrier : Set (Euc d)) = D.carrier) :
     ∃ T : zeroGraph Ω ≃ₗ[ℝ] zeroGraph D, ∀ x,
-      variationalRayleighQuotient (problem D) (T x) =
-      ‖action Ω (linear e) (gradZero Ω x)‖^2 / ‖valueZero Ω x‖^2 := by
+      ‖valueZero D (T x)‖^2 = jac e * ‖valueZero Ω x‖^2 ∧
+      ‖gradZero D (T x)‖^2 = jac e * ‖action Ω (linear e) (gradZero Ω x)‖^2 := by
   have ht : e.symm ⁻¹' (D.carrier : Set (Euc d)) = Ω.carrier := by
     rw [← hs]
     ext x
@@ -127,7 +126,17 @@ theorem transport (hs : e ⁻¹' (Ω.carrier : Set (Euc d)) = D.carrier) :
       (e.toContinuousAffineMap.hasFDerivAt (x := y))
     change ‖fderiv ℝ (φ ∘ e) y‖^2 = _
     rw [h.fderiv]
-  change variationalRayleighQuotient (problem D) (T x) = _
+  exact ⟨hm,hg⟩
+
+/-- The affine map goes from the moving domain D back to Ω. The
+Jacobian cancels, leaving just its transpose acting on gradients. -/
+theorem transport (hs : e ⁻¹' (Ω.carrier : Set (Euc d)) = D.carrier) :
+    ∃ T : zeroGraph Ω ≃ₗ[ℝ] zeroGraph D, ∀ x,
+      variationalRayleighQuotient (problem D) (T x) =
+      ‖action Ω (linear e) (gradZero Ω x)‖^2 / ‖valueZero Ω x‖^2 := by
+  obtain ⟨T,h⟩ := transport_scaled e hs
+  refine ⟨T, fun x => ?_⟩
+  obtain ⟨hm,hg⟩ := h x
   rw [quotient,hg,hm,mul_div_mul_left _ _ (jac_pos e).ne']
 
 end ShapeAnalysis.SpecGeo.Pullback
