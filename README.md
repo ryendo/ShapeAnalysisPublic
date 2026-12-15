@@ -138,14 +138,18 @@ theorem laplacian_bounds :
 
 The [proof data](ShapeAnalysis/Applications/Pentagon/Data.lean) and [exterior comparison](ShapeAnalysis/Applications/Pentagon/Parent.lean) are included in `lake build ShapeAnalysis.Applications.Pentagon`.
 
-## The second eigenvalue of a triangle
+## Simplicity of the second Dirichlet eigenvalue of a triangle
 
-**Theorem.** For every nondegenerate, non-equilateral planar triangle $T$, the second Dirichlet eigenvalue is simple. Writing $E_2(T)$ for its real eigenspace, we have [two equivalent formulations](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Spectrum.lean#L18).
+As an application of our framework, we have formally proved the following theorem in Lean 4.
 
-| Mathematical statement | [Lean proposition](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Spectrum.lean#L10-L18) |
+**Theorem.** For every nondegenerate, non-equilateral planar triangle $T$, the second Dirichlet eigenvalue is simple.
+
+Let $E_2(T)$ denote the real eigenspace associated with the second Dirichlet eigenvalue of $T$. The theorem is formalized in [two equivalent forms](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Spectrum.lean#L18):
+
+| Mathematical statement | [Corresponding Lean proposition](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Spectrum.lean#L10-L18) |
 |---|---|
 | $\dim_{\mathbb R} E_2(T)=1$ | `Module.finrank ℝ (variationalEigenspace (SpecGeo.problem (domain T)) (eigenvalue T 2)) = 1` |
-| $\lambda_1(T)\lt\lambda_2(T)\lt\lambda_3(T)$ | `eigenvalue T 1 < eigenvalue T 2 ∧ eigenvalue T 2 < eigenvalue T 3` |
+| $\lambda_1(T)<\lambda_2(T)<\lambda_3(T)$ | `eigenvalue T 1 < eigenvalue T 2 ∧ eigenvalue T 2 < eigenvalue T 3` |
 
 R. Endo and X. Liu, *The second Dirichlet eigenvalue is simple on every non-equilateral triangle*
 
