@@ -173,51 +173,6 @@ end TriangleSimplicity
 
 </details>
 
-## A direct bound for the continuous problem
-
-For the triangle with vertices $(2,0)$, $(1/8,2)$ and $(0,0)$, a [degree-eight polynomial](Tests/Temple.lean) gives the strict bounds
-
-```math
-12.126319833307<\lambda_1(T)<12.132399570677\,.
-```
-
-After the [continuous spectrum setup](docs/integration.md#continuous-spectrum), run
-
-```sh
-scripts/certify-triangle.sh --temple 8 1 2 0 0.125 2 0 0 > Temple.lean
-cmp Tests/Temple.lean Temple.lean
-```
-
-Take the barycentric coordinates $w_0,w_1,w_2$ in the displayed vertex order. Write $X=3w_0$, $Y=3w_1$ and $f=1024\thinspace XY(3-X-Y)q(X,Y)$. The three linear factors make $f$ vanish on every edge. Lean checks the [weak equation](ShapeAnalysis/Numerics/FEM/PolynomialLoad.lean) with $g=-\Delta f$ and the exact moments needed to evaluate
-
-```math
-J(a,b)=\int_T(g-af)(g-bf)\,.
-```
-
-For $a\lt b$, a negative value of $J(a,b)$ forces an eigenvalue in $(a,b)$ by the [spectral inclusion theorem](ShapeAnalysis/Spectrum/Temple.lean). Let $\ell,u$ be the displayed decimal endpoints. An [affine comparison](ShapeAnalysis/Certificates/AffineTriangle.lean) supplies $\ell\lt b\le\lambda_2(T)$. The two tests have distinct roles.
-
-* $J(\ell,b)\lt0$ puts an eigenvalue below $\lambda_2$ and above $\ell$. It must be $\lambda_1$.
-* $J(0,u)\lt0$ puts some eigenvalue below $u$, hence $\lambda_1\lt u$.
-
-## Further eigenvalue examples
-
-The [certification guide](docs/certification.md) gives the inputs and resource limits. These examples use the bundled SpecGeo.
-
-| Method | What it proves |
-|---|---|
-| [Scalene triangle](docs/scalene.md) | Two degree-16 trials enclose the [first two levels](ShapeAnalysis/Applications/ScaleneTriangle.lean) within $10^{-9}$. |
-| [Affine comparison](Tests/Affine.lean) | On the triangle of the degree-eight example, $60.2662\le\lambda_7\le68.2893$ after outward rounding. |
-| [Polynomial residuals](docs/temple.md) | On a right triangle of legs $2$ and $2.01$, [three strict enclosures](Tests/Ratios.lean) each have width below $10^{-6}$. |
-| [Simultaneous enclosures](docs/cluster.md) | A single exterior comparison suffices for a group of levels. [The example](Tests/Cluster.lean) proves three positive gaps even when each vertex moves by at most $0.001$. |
-| [Mesh error bounds](docs/p1-convergence.md) | A [projection estimate](ShapeAnalysis/Certificates/TriangleRate.lean) bounds the inverse operator error and the error in every represented reciprocal eigenvalue. |
-
-```sh
-scripts/certify-triangle.sh --affine 7 2 0 0.125 2 0 0 > Affine.lean
-scripts/certify-triangle.sh --ratios 16 2 0 0 2.01 0 0 > Ratios.lean
-scripts/certify-triangle.sh --cluster --radius 0.001 12 3 2 0 0.7 1.875 0 0 > Cluster.lean
-scripts/certify-triangle.sh --accuracy 2 6 0 0 3/2 0 0.25 2 > Accuracy.lean
-```
-
 ## Library map
 
 Use `import ShapeAnalysis` for the [basic interfaces](ShapeAnalysis.lean), `import ShapeAnalysisCore` for the [default build](ShapeAnalysisCore.lean) and `import ShapeAnalysisAll` for the [extended build](ShapeAnalysisAll.lean). The [simplicity application](ShapeAnalysis/Applications/TriangleSimplicity) has its own target.
