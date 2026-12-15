@@ -8,47 +8,57 @@ ShapeAnalysis is a Lean 4 library for shape optimization, inverse problems and v
 
 Let $T$ be the interior of a nondegenerate planar triangle. We seek $u\in H^1_0(T)$, $u\ne 0$, satisfying
 
-$$
+```math
 -\Delta u=\lambda u\quad\text{in }T,\qquad u=0\quad\text{on }\partial T\,.
-$$
+```
 
 We order the eigenvalues from one, counting multiplicities. The [Lean definition](ShapeAnalysis/Spectrum/Triangles.lean) uses the [variational problem](ShapeAnalysis/Spectrum/SpecGeo.lean)
 
-$$
+```math
 \lambda_k(T)=\inf_{\substack{V\subset H^1_0(T)\\ \dim V=k}}
 \ \sup_{0\ne v\in V}
 \frac{\int_T |\nabla v|^2}{\int_T |v|^2}\,.
-$$
+```
 
 For every non-equilateral $T$, the [simplicity theorem](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Theorem.lean) gives
 
-$$
+```math
 \lambda_1(T)<\lambda_2(T)<\lambda_3(T),\qquad
 \dim_{\mathbb R}\ker(-\Delta_T^D-\lambda_2(T)I)=1\,.
-$$
+```
 
 The proof gives a quantitative gap. Scale a longest side to length one and let $y$ be the altitude to that side. For the resulting triangle,
 
-$$
+```math
 (2y)^{4/3}\bigl(\lambda_3-\lambda_2\bigr)
 \ \ge\ \frac14-\frac{y^2}{3}>0\,.
-$$
+```
 
-The equilateral triangle is the exception. Its [second and third levels coincide](ShapeAnalysis/Applications/TriangleSimplicity/docs/EquilateralSpectrum.md). To see how upper and lower bounds separate the two levels elsewhere, place the apex at $(x,y)$ over the base $[0,1]$, with $x\ge 1/2$ and $x^2+y^2\le 1$. Put $\tau=30.75+80(y^2+(x-0.75)^2)$. In the middle region $y>0.3247$ and $y^2+(x-0.75)^2\le 0.6625$, the proof shows
+The equilateral triangle is the exception. Its [second and third levels coincide](ShapeAnalysis/Applications/TriangleSimplicity/docs/EquilateralSpectrum.md). To see how upper and lower bounds separate the two levels elsewhere, place the apex at $(x,y)$ over the base $[0,1]$, with $x\ge 1/2$ and $x^2+y^2\le 1$. Put $\tau=30.75+80(y^2+(x-0.75)^2)$. In the middle region $y\gt0.3247$ and $y^2+(x-0.75)^2\le 0.6625$, the proof shows
 
-$$
+```math
 y^2\lambda_2\le \tau-\frac1{20}<\tau\le y^2\lambda_3\,.
-$$
+```
 
 A two-dimensional trial space gives the upper bound. Two moment constraints give the lower bound on a subspace of codimension at most two. For a fixed test function, the scaled energy and the threshold are affine in $(x,x^2+y^2)$, so [five vertex tests](ShapeAnalysis/Applications/TriangleSimplicity/docs/Moments.md) suffice for the whole region.
 
+Here is a standalone Lean proof using the [five verified tests](ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/MomentCertified.lean). After the [SpecGeo setup](docs/integration.md#continuous-spectrum), run `lake build TriangleSimplicity.MomentCertified`, save the block as `Simplicity.lean` and run `lake env lean -j1 -DautoImplicit=false Simplicity.lean`.
+
 ```lean
+import TriangleSimplicity.MomentCertified
+
+open ShapeAnalysis ShapeAnalysis.Triangle SpectralGeometry
+namespace TriangleSimplicity
+
 theorem second_dirichlet_eigenvalue_is_simple (T : Triangle) (h : ¬ T.Equilateral) :
     Module.finrank ℝ (variationalEigenspace (SpecGeo.problem (domain T)) (eigenvalue T 2)) = 1 :=
   Moments.main Moments.pentagon T h
+
+#print axioms second_dirichlet_eigenvalue_is_simple
+end TriangleSimplicity
 ```
 
-The [application guide](ShapeAnalysis/Applications/TriangleSimplicity) explains the thin and near-equilateral cases, the integer witnesses and the Lean audit. This application uses the [optional SpecGeo build](docs/integration.md#continuous-spectrum).
+The [application guide](ShapeAnalysis/Applications/TriangleSimplicity) explains the thin and near-equilateral cases, the integer witnesses and the [Lean audit](ShapeAnalysis/Applications/TriangleSimplicity/evidence/Audit.txt).
 
 ## Quick start
 
@@ -81,9 +91,9 @@ B=\frac1{96}\begin{pmatrix}6&1&1\\1&6&1\\1&1&6\end{pmatrix}.
 
 The [generated theorem](Tests/Matrix.lean) encloses the second ordered root of $\det(A-\mu B)=0$ in an interval of width $2^{-20}$.
 
-$$
+```math
 \frac{26913463}{524288}\le\mu_2\le\frac{53826927}{1048576}\,.
-$$
+```
 
 Write $\ell$ and $u$ for these endpoints. Lean [assembles the matrices](ShapeAnalysis/Numerics/FEM/Rational.lean) and checks three [rational factorizations](ShapeAnalysis/Certificates/LDL.lean). The mass matrix $B$ has three positive pivots. Each of $A-\ell B$ and $uB-A$ has one negative pivot. Hence at most one root lies below $\ell$ and at most one lies above $u$.
 
@@ -202,9 +212,9 @@ The six requested digits control the matrix interval. Refining the mesh reduces 
 
 For the triangle with vertices $(2,0)$, $(1/8,2)$ and $(0,0)$, a degree-eight polynomial gives the strict bounds
 
-$$
+```math
 12.126319833307<\lambda_1(T)<12.132399570677\,.
-$$
+```
 
 After the [continuous spectrum setup](docs/integration.md#continuous-spectrum), run
 
@@ -213,16 +223,16 @@ scripts/certify-triangle.sh --temple 8 1 2 0 0.125 2 0 0 > Temple.lean
 cmp Tests/Temple.lean Temple.lean
 ```
 
-Take the barycentric coordinates $w_0,w_1,w_2$ in the displayed vertex order. Write $X=3w_0$, $Y=3w_1$ and $f=1024\,XY(3-X-Y)q(X,Y)$. The three linear factors make $f$ vanish on every edge. Lean checks the [weak equation](ShapeAnalysis/Numerics/FEM/PolynomialLoad.lean) with $g=-\Delta f$ and the exact moments needed to evaluate
+Take the barycentric coordinates $w_0,w_1,w_2$ in the displayed vertex order. Write $X=3w_0$, $Y=3w_1$ and $f=1024\thinspace XY(3-X-Y)q(X,Y)$. The three linear factors make $f$ vanish on every edge. Lean checks the [weak equation](ShapeAnalysis/Numerics/FEM/PolynomialLoad.lean) with $g=-\Delta f$ and the exact moments needed to evaluate
 
-$$
+```math
 J(a,b)=\int_T(g-af)(g-bf)\,.
-$$
+```
 
-For $a<b$, a negative value of $J(a,b)$ forces an eigenvalue in $(a,b)$ by the [spectral inclusion theorem](ShapeAnalysis/Spectrum/Temple.lean). Let $\ell,u$ be the displayed decimal endpoints. An [affine comparison](ShapeAnalysis/Certificates/AffineTriangle.lean) supplies $\ell<b\le\lambda_2(T)$. The two tests have distinct roles.
+For $a\lt b$, a negative value of $J(a,b)$ forces an eigenvalue in $(a,b)$ by the [spectral inclusion theorem](ShapeAnalysis/Spectrum/Temple.lean). Let $\ell,u$ be the displayed decimal endpoints. An [affine comparison](ShapeAnalysis/Certificates/AffineTriangle.lean) supplies $\ell\lt b\le\lambda_2(T)$. The two tests have distinct roles.
 
-* $J(\ell,b)<0$ puts an eigenvalue below $\lambda_2$ and above $\ell$. It must be $\lambda_1$.
-* $J(0,u)<0$ puts some eigenvalue below $u$, hence $\lambda_1<u$.
+* $J(\ell,b)\lt0$ puts an eigenvalue below $\lambda_2$ and above $\ell$. It must be $\lambda_1$.
+* $J(0,u)\lt0$ puts some eigenvalue below $u$, hence $\lambda_1\lt u$.
 
 ### Generated theorem for the open triangle
 
@@ -349,7 +359,7 @@ scripts/certify-triangle.sh --accuracy 2 6 0 0 3/2 0 0.25 2 > Accuracy.lean
 
 ### A reference spectrum
 
-For the [right isosceles triangle of leg length three](docs/sine-spectrum.md), the exact levels are $\lambda_k=N_k\pi^2/9$, where $N_k$ enumerates $m^2+n^2$ for integers $0<n<m$ with multiplicity. For example, $N_{19}=N_{20}=65$. The table compares two conforming spaces with three degrees of freedom. Each interval in the numerical columns encloses a discrete Ritz value.
+For the [right isosceles triangle of leg length three](docs/sine-spectrum.md), the exact levels are $\lambda_k=N_k\pi^2/9$, where $N_k$ enumerates $m^2+n^2$ for integers $0\lt n\lt m$ with multiplicity. For example, $N_{19}=N_{20}=65$. The table compares two conforming spaces with three degrees of freedom. Each interval in the numerical columns encloses a discrete Ritz value.
 
 | Rank | [Uniform P1, 16 elements](docs/p1.md) | [Quartic space](docs/quartic-fem.md) | Continuous eigenvalue |
 |---|---|---|---|

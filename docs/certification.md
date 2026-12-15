@@ -21,7 +21,7 @@ scripts/certify-triangle.sh --temple 8 1 2 0 0.125 2 0 0 > Temple.lean
 scripts/certify-triangle.sh --ratios 16 2 0 0 2.01 0 0 > Ratios.lean
 ```
 
-The first argument after either flag is the polynomial degree, from 3 through 16. With `--temple` the next argument is the one-based rank. The [degree 8 proof](../Tests/Temple.lean) gives $12.126319833307<\lambda_1<12.132399570677$ on a scalene triangle. The [degree 16 proof](../Tests/Ratios.lean) encloses the first three continuous levels and both spectral ratios on a different triangle. The degree controls the trial space. The resulting interval width depends on the trial and spectral gaps.
+The first argument after either flag is the polynomial degree, from 3 through 16. With `--temple` the next argument is the one-based rank. The [degree 8 proof](../Tests/Temple.lean) gives $12.126319833307\lt\lambda_1\lt12.132399570677$ on a scalene triangle. The [degree 16 proof](../Tests/Ratios.lean) encloses the first three continuous levels and both spectral ratios on a different triangle. The degree controls the trial space. The resulting interval width depends on the trial and spectral gaps.
 
 The generator uses the last vertex as the image of the reference right angle. If neighboring bounds overlap, try a different vertex order. A nonpositive lower bound or a shift outside the required interval can also prevent certification. The [proof guide](temple.md) explains the sign tests, the search and the verified noise bound.
 
@@ -87,14 +87,14 @@ Here the first argument after the flag is the rank. The last vertex corresponds 
 
 Write $G$ for the two-by-two Gram matrix of the edges from the last vertex, $\tau=\operatorname{tr}G$ and $t\geq0$ for a rational satisfying
 
-$$
+```math
 (G_{11}-G_{22})^2+4G_{12}^2\leq t^2,\qquad t<\tau.
-$$
+```
 
-The [proof](../ShapeAnalysis/Certificates/AffineTriangle.lean) checks the affine map and bounds the squared stretching factors by $(\tau\pm t)/18$. If $N$ is the rank-$k$ entry in the ordered list of $m^2+n^2$ for $0<n<m$, the resulting bounds are
+The [proof](../ShapeAnalysis/Certificates/AffineTriangle.lean) checks the affine map and bounds the squared stretching factors by $(\tau\pm t)/18$. If $N$ is the entry at rank $k$ in the ordered list of $m^2+n^2$ for $0\lt n\lt m$, the resulting bounds are
 
-$$
+```math
 \frac{2 N\pi^2}{\tau+t}\leq\lambda_k\leq\frac{2 N\pi^2}{\tau-t}.
-$$
+```
 
 Lean checks both adjacent lattice counts and uses proved decimal bounds on $\pi$. The input rank is independent of any FEM dimension. Very high ranks can still exceed the kernel evaluation budget.

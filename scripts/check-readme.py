@@ -13,5 +13,6 @@ for name in ("Matrix", "Temple"):
 app = root / "ShapeAnalysis/Applications/TriangleSimplicity/TriangleSimplicity/Theorem.lean"
 src = app.read_text()
 theorem = src[src.index("theorem second_dirichlet_eigenvalue_is_simple"):src.index("theorem main")]
-if theorem.rstrip() + "\n" not in blocks:
+if not any(theorem in block and block.startswith("import TriangleSimplicity.MomentCertified\n")
+           for block in blocks):
     raise SystemExit("README differs from the triangle simplicity theorem")
