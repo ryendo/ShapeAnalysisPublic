@@ -1,0 +1,37 @@
+% pdflatex scalene-mesh.tex
+% pdftocairo -svg scalene-mesh.pdf scalene-mesh.svg
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{calc,positioning}
+\definecolor{ink}{HTML}{14334B}
+\definecolor{mesh}{HTML}{688798}
+\definecolor{face}{HTML}{EFF6FA}
+\definecolor{free}{HTML}{006B63}
+\begin{document}
+\begin{tikzpicture}[x=3.15cm,y=3.15cm,text=ink,
+  boundary/.style={draw=ink,fill=white,line width=0.85pt},
+  unknown/.style={circle,fill=free,draw=white,text=white,
+     line width=0.85pt,minimum size=16pt,inner sep=0pt,font=\bfseries\sffamily}]
+  \coordinate (A) at (2,0);
+  \coordinate (B) at (0.001,2.01);
+  \coordinate (O) at (0,0);
+  \path[use as bounding box] (-.39,-.31) rectangle (2.39,2.34);
+  \fill[white] (-.44,-.36) rectangle (2.44,2.39);
+  \fill[face] (O) -- (A) -- (B) -- cycle;
+  \foreach \a/\b/\c in {O/A/B,A/B/O,B/O/A}{
+    \foreach \f in {.25,.5,.75}{
+       \draw[mesh,line width=.6pt] ($(\a)!\f!(\b)$) -- ($(\a)!\f!(\c)$);
+    }
+  }
+  \draw[ink,line width=1.1pt] (O) -- (A) -- (B) -- cycle;
+  \foreach \a/\b in {O/A,A/B,B/O}{
+    \foreach \f in {0,.25,.5,.75}
+      \filldraw[boundary] ($(\a)!\f!(\b)$) circle[radius=2.35pt];
+  }
+  \foreach \n/\a/\b/\c in {1/O/A/B,2/A/B/O,3/B/O/A}{
+    \node[unknown] at ($(\a)!.5!($(\b)!.5!(\c)$)$) {\n};
+  }
+  \node[below=3pt] at (O) {$(0,0)$};
+  \node[below=3pt] at (A) {$(2,0)$};
+  \node[above right=2pt and -9pt] at (B) {$(0.001,\,2.01)$};
+\end{tikzpicture}
+\end{document}

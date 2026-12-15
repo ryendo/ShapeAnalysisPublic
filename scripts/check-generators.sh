@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-scripts/certify-triangle.sh --matrix 2 2 6 0 0 3/2 0 0.25 2 > "$tmp/Matrix.lean"
+scripts/certify-triangle.sh --matrix 2 2 6 2 0 0.001 2.01 0 0 > "$tmp/Matrix.lean"
 cmp Tests/Matrix.lean "$tmp/Matrix.lean"
 # Reject both a corrupt mass factor and a corrupt spectral shift.
 for which in D L; do

@@ -7,7 +7,7 @@ Run `lake build` once with the pinned Lean toolchain. Julia 1.10 needs no additi
 ## Matrix bounds with the default build
 
 ```sh
-scripts/certify-triangle.sh --matrix 2 2 6 0 0 3/2 0 0.25 2 > Matrix.lean
+scripts/certify-triangle.sh --matrix 2 2 6 2 0 0.001 2.01 0 0 > Matrix.lean
 ```
 
 The first three arguments after `--matrix` are the mesh depth, one-based rank and digits of absolute precision. Lean constructs the [rational matrices](../ShapeAnalysis/Numerics/FEM/Rational.lean) and checks the mass factorization and two shifted factorizations. The [result](../Tests/Matrix.lean) encloses the selected root of the generalized matrix eigenvalue problem.
