@@ -16,18 +16,7 @@ lake env lean -j1 -DautoImplicit=false ShapeAnalysis/Applications/Pentagon/Matri
 
 This checks the [second Ritz value](#a-three-node-mesh) on a three-node mesh. To check the [true Dirichlet eigenvalues](#what-follows-for-the-laplacian), run `lake build ShapeAnalysis.Applications.Pentagon`. All proof data are included. Julia 1.10 is needed only for [regeneration](docs/certification.md).
 
-## What can ShapeAnalysis do?
-
-- **[Bound eigenvalues on polygonal domains](docs/polygon.md).** Derive two-sided bounds from a conforming finite element space and a proved projection estimate.
-- **[Enclose several eigenvalues at once](docs/enclosures.md).** Certify the first two Dirichlet levels on a pentagon and obtain widths below $10^{-9}$ on a [scalene triangle](docs/scalene.md).
-- **[Prove that an eigenvalue is simple](docs/simplicity.md).** Separate the second Dirichlet eigenvalue from both neighbors on every non-equilateral triangle.
-- **[Track changes in the spectrum](docs/affine-variation.md).** Estimate the change of an isolated level under stretch and shear, with a quadratic remainder.
-- **[Optimize a shape](docs/right-minimum.md).** Prove that a fixed-area family of right triangles attains its minimum first Dirichlet eigenvalue.
-- **[Recover geometric information](docs/rectangles.md).** Determine the side lengths of a rectangle from area and perimeter, up to exchange.
-
-The [semantic guide](docs/semantics.md) pairs mathematical definitions with Lean declarations and their hypotheses. See the [library map](#library-map) for other applications.
-
-## Eigenvalue bounds on polygonal domains
+## Example: Eigenvalue bounds on polygonal domains
 
 Let $\Omega$ be the [interior of the asymmetric pentagon](ShapeAnalysis/Applications/Pentagon/Domain.lean#L16-L60) with vertices $(0,0)$, $(3,0)$, $(13/4,1)$, $(7/4,3)$ and $(3/4,3)$. We seek the Dirichlet eigenvalues in nondecreasing order, counting multiplicities.
 
