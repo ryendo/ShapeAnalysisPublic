@@ -14,8 +14,6 @@ lake build
 lake env lean -j1 -DautoImplicit=false ShapeAnalysis/Applications/Pentagon/Matrix.lean
 ```
 
-This checks the [second Ritz value](#a-three-node-mesh) on a three-node mesh. To check the [true Dirichlet eigenvalues](#what-follows-for-the-laplacian), run `lake build ShapeAnalysis.Applications.Pentagon`. All proof data are included. Julia 1.10 is needed only for [regeneration](docs/certification.md).
-
 ## Example: Eigenvalue bounds on polygonal domains
 
 Let $\Omega$ be the [interior of the asymmetric pentagon](ShapeAnalysis/Applications/Pentagon/Domain.lean#L16-L60) with vertices $(0,0)$, $(3,0)$, $(13/4,1)$, $(7/4,3)$ and $(3/4,3)$. We seek the Dirichlet eigenvalues in nondecreasing order, counting multiplicities.
