@@ -168,7 +168,7 @@ end TriangleSimplicity
 
 For $\Omega_t=(I+tA)^{-1}\Omega$, Lean [constructs the differentiable eigenfunction at a simple level](ShapeAnalysis/Variation/Curvature.lean) and [proves the ordered one-sided derivatives at any multiplicity](ShapeAnalysis/Variation/Splitting.lean). Neither proof assumes a differentiable branch. The [error estimates](docs/second-variation.md) include finite-step and interval rounding errors.
 
-- On the [equilateral triangle of side one](ShapeAnalysis/Applications/EquilateralSplitting.lean), $A=\operatorname{diag}(1,-1)$ splits the double level $112\pi^2/9$. The right derivatives are exactly $-65.61$ and $65.61$. The left derivatives have the opposite signs.
+- On the [equilateral triangle of side one](ShapeAnalysis/Applications/EquilateralSplitting.lean), $A=\mbox{diag}(1,-1)$ splits the double level $112\pi^2/9$. The right derivatives are exactly $-65.61$ and $65.61$. The left derivatives have the opposite signs.
 - On the [pentagon above](ShapeAnalysis/Applications/Pentagon/Variation.lean), $A=I$ gives $5.927342\lt\lambda_1''(0)\lt5.927576$. The proof also bounds the centered difference error for every $\|A\|\le1$.
 
 ## Library map
