@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run from the repository root with lake env.
 set -euo pipefail
-cases=(Tests/Contracts.lean Tests/Matrix.lean ShapeAnalysis/Applications/Pentagon/Matrix.lean Tests/Schrodinger.lean Tests/WaterGeometry.lean)
+cases=(Tests/Contracts.lean Tests/Matrix.lean ShapeAnalysis/Applications/Pentagon/Matrix.lean)
 if [[ ${1:-} == --full ]]; then
   shift
   cases=(Tests/*.lean)

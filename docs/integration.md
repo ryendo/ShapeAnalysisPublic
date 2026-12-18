@@ -12,7 +12,7 @@ lake build
 lake env bash scripts/check-adapters.sh
 ```
 
-Use `import ShapeAnalysis` for the [basic definitions](../ShapeAnalysis.lean) or `import ShapeAnalysisCore` for [all default modules](../ShapeAnalysisCore.lean). These include the finite matrix checker, geometric estimates, optimization, and molecular examples. [The CI script](../scripts/ci.sh) also checks the bundled hashes, the README examples and the [API index](api.md). Regenerate the index with `python3 scripts/generate-api.py` after moving or renaming declarations.
+Use `import ShapeAnalysis` for the [basic definitions](../ShapeAnalysis.lean) or `import ShapeAnalysisCore` for [all default modules](../ShapeAnalysisCore.lean). These include the finite matrix checker, geometric estimates and optimization. [The CI script](../scripts/ci.sh) also checks the bundled hashes, the README examples and the [API index](api.md). Regenerate the index with `python3 scripts/generate-api.py` after moving or renaming declarations.
 
 With Julia 1.10 on the path, `scripts/check-generators.sh` regenerates the [triangle](../Tests/Matrix.lean) and [pentagon](../ShapeAnalysis/Applications/Pentagon/Matrix.lean) matrix certificates, compares them byte for byte and tests rejection of corrupted factorizations.
 

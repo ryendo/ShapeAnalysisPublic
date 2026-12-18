@@ -180,7 +180,6 @@ Use `import ShapeAnalysis` for the [basic interfaces](ShapeAnalysis.lean), `impo
 | [Geometry](ShapeAnalysis/Geometry) | Triangular and polyhedral regions, support functions, Hausdorff stability and deformations |
 | [Analysis](ShapeAnalysis/Analysis) | Sobolev spaces, capacity, convergence, Poisson and two-phase problems |
 | [Spectrum](ShapeAnalysis/Spectrum) | Dirichlet, Neumann, Robin, Steklov and mixed levels, spectral windows and partitions |
-| [Schrödinger operators](ShapeAnalysis/Schrodinger) | Coulomb estimates, eigenpairs, molecular equilibria, level crossings and spin systems |
 | [Variation](ShapeAnalysis/Variation) | [Affine first derivatives](docs/affine-variation.md), material derivatives, [ordered splitting and second variation](docs/second-variation.md) |
 | [Optimization](ShapeAnalysis/Optimization) | Existence, quantitative stability, ratio extrema and rearrangement criteria |
 | [Inverse](ShapeAnalysis/Inverse) | Conditional recovery estimates, validated reconstruction, noisy observations and inclusion tests |
@@ -192,9 +191,6 @@ See the [semantic guide](docs/semantics.md), [coverage and remaining problems](d
 
 ### Other applications
 
-- [Coulomb systems](docs/schrodinger.md) gives an exact hydrogen ground state, binding for an axisymmetric molecular ion, and existence of a minimizing water geometry under a bond length cap. The global water angle bound requires additional estimates.
-- [Water shape optimization](docs/water-optimization.md) gives two-sided bounds for the interacting ten-electron problem, a small-angle exclusion, necessary force inequalities and a conditional spectral test at 104 and 105 degrees.
-- [The water bond angle](docs/water-angle.md) derives the unique spectroscopic angle from corrected rotational constants and compares it with minima of fitted electronic energies.
 - [Rectangles](ShapeAnalysis/Applications/Rectangles.lean) proves that the square minimizes perimeter at unit area and that area and perimeter determine the two positive side lengths up to exchange.
 - [Right triangles](ShapeAnalysis/Applications/RightTriangles) gives existence of a minimizer at fixed area in the two-leg scaling family. [The reference example](docs/sine-spectrum.md) determines all Dirichlet eigenvalues with multiplicities for the right isosceles triangle of leg length three.
 
